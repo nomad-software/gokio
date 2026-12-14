@@ -1,0 +1,52 @@
+KDirOperator:
+  dirLister:
+    return: borrowed
+    reviewed: true
+  previewGenerator:
+    return: borrowed
+    reviewed: true
+  setupMenu():
+    name: SetupMenuDefault
+
+KFileCustomDialog:
+  fileWidget:
+    return: borrowed
+    reviewed: true
+
+KFileWidget:
+  locationEdit:
+    return: borrowed
+    reviewed: true
+  filterWidget:
+    return: borrowed
+    reviewed: true
+  dirOperator:
+    return: borrowed
+    reviewed: true
+  getStartUrl(const QUrl&, QString&):
+    args: { recentDirClass: out }
+    reviewed: true
+  getStartUrl(const QUrl&, QString&, QString&):
+    args: { recentDirClass: out, fileName: out }
+    reviewed: true
+
+KFilePlacesView:
+  setTeardownFunction:
+    skip: "callback takes QModelIndex; Qt bindings are handled outside gokio"
+
+KImageFilePreview:
+  createJob:
+    return: parented
+    reviewed: true
+  showPreview():
+    name: ShowPreviewCurrent
+  showPreview(const QUrl&, bool):
+    name: ShowPreviewForce
+
+KUrlNavigator:
+  KUrlNavigator(KFilePlacesModel*, const QUrl&, QWidget*):
+    args: { placesModel: keep }
+    reviewed: true
+  editor:
+    return: borrowed
+    reviewed: true

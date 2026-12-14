@@ -1,0 +1,9 @@
+module: KCoreAddons
+package: kcoreaddons
+classes:
+  KJob:
+    subclass: false
+  KCompositeJob:
+    subclass: false
+  KJobUiDelegate: {}
+  KJobTrackerInterface: {}

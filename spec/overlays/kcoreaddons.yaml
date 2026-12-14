@@ -1,0 +1,26 @@
+KJob:
+  setUiDelegate:
+    args: { delegate: transfer-to-cpp }
+  uiDelegate:
+    return: borrowed
+    reviewed: true
+  emitSpeed:
+    name: EmitSpeedProtected
+
+KCompositeJob:
+  subjobs:
+    return: borrowed
+    reviewed: true
+
+KJobTrackerInterface:
+  registerJob:
+    args: { job: borrowed }
+    reviewed: true
+  unregisterJob:
+    args: { job: borrowed }
+    reviewed: true
+
+KJobUiDelegate:
+  job:
+    return: borrowed
+    reviewed: true

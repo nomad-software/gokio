@@ -1,0 +1,25 @@
+KIO:
+  highlightInFileManager:
+    return: parented
+    reviewed: true
+
+KUriFilter:
+  self:
+    return: borrowed
+    reviewed: true
+  filterUri(KUriFilterData&, const QStringList&):
+    args: { data: in-out }
+    reviewed: true
+  filterUri(QString&, const QStringList&):
+    args: { uri: in-out }
+    reviewed: true
+  filterUri(QUrl&, const QStringList&):
+    skip: "use FilterUri(KUriFilterData) or FilterUriWithString(string)"
+  filterSearchUri:
+    args: { data: in-out }
+    reviewed: true
+
+OpenWithHandlerInterface:
+  promptUserForApplication:
+    args: { job: borrowed }
+    reviewed: true

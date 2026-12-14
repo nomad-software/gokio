@@ -1,0 +1,4262 @@
+{
+  "module": "KIOGui",
+  "kio_version": "6.33.0",
+  "qt_version": "6.12.1",
+  "classes": [
+    {
+      "name": "KCoreUrlNavigator",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kcoreurlnavigator.h",
+      "kind": "class",
+      "bases": [
+        "QObject"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "KCoreUrlNavigator",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": true
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "currentLocationUrl",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QUrl",
+            "canonical": "QUrl"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setCurrentLocationUrl",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "currentLocationUrlChanged",
+          "kind": "signal",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "currentUrlAboutToChange",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "newUrl",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "historySize",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "int",
+            "canonical": "int"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "historySizeChanged",
+          "kind": "signal",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "urlSelectionRequested",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "historyIndex",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "int",
+            "canonical": "int"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "historyIndexChanged",
+          "kind": "signal",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "historyChanged",
+          "kind": "signal",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "locationUrl",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "historyIndex",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "QUrl",
+            "canonical": "QUrl"
+          },
+          "const": true,
+          "variadic": false,
+          "invokable": true
+        },
+        {
+          "name": "saveLocationState",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "state",
+              "type": {
+                "spelling": "const QVariant \u0026",
+                "canonical": "const QVariant \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false,
+          "invokable": true
+        },
+        {
+          "name": "locationState",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "historyIndex",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "QVariant",
+            "canonical": "QVariant"
+          },
+          "const": true,
+          "variadic": false,
+          "invokable": true
+        },
+        {
+          "name": "goBack",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false,
+          "invokable": true
+        },
+        {
+          "name": "goForward",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false,
+          "invokable": true
+        },
+        {
+          "name": "goUp",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false,
+          "invokable": true
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KEMailClientLauncherJob",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kemailclientlauncherjob.h",
+      "kind": "class",
+      "bases": [
+        "KJob"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "KEMailClientLauncherJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "setTo",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "to",
+              "type": {
+                "spelling": "const QStringList \u0026",
+                "canonical": "const QList\u003cQString\u003e \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setCc",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "cc",
+              "type": {
+                "spelling": "const QStringList \u0026",
+                "canonical": "const QList\u003cQString\u003e \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setBcc",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "bcc",
+              "type": {
+                "spelling": "const QStringList \u0026",
+                "canonical": "const QList\u003cQString\u003e \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setSubject",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "subject",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setBody",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "body",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setAttachments",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "urls",
+              "type": {
+                "spelling": "const QList\u003cQUrl\u003e \u0026",
+                "canonical": "const QList\u003cQUrl\u003e \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setStartupId",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "startupId",
+              "type": {
+                "spelling": "const QByteArray \u0026",
+                "canonical": "const QByteArray \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KIO::ApplicationLauncherJob",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kio/applicationlauncherjob.h",
+      "kind": "class",
+      "bases": [
+        "KJob"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [
+        {
+          "name": "RunFlag",
+          "scope": "KIO::ApplicationLauncherJob",
+          "scoped": false,
+          "underlying": "unsigned int",
+          "values": [
+            {
+              "name": "DeleteTemporaryFiles",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "RunFlags",
+          "enum": "KIO::ApplicationLauncherJob::RunFlag"
+        }
+      ],
+      "methods": [
+        {
+          "name": "ApplicationLauncherJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "service",
+              "type": {
+                "spelling": "const KService::Ptr \u0026",
+                "canonical": "const QExplicitlySharedDataPointer\u003cKService\u003e \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "ApplicationLauncherJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "serviceAction",
+              "type": {
+                "spelling": "const KServiceAction \u0026",
+                "canonical": "const KServiceAction \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "ApplicationLauncherJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "desktopFileAction",
+              "type": {
+                "spelling": "const KDesktopFileAction \u0026",
+                "canonical": "const KDesktopFileAction \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "ApplicationLauncherJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "setUrls",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "urls",
+              "type": {
+                "spelling": "const QList\u003cQUrl\u003e \u0026",
+                "canonical": "const QList\u003cQUrl\u003e \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setRunFlags",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "runFlags",
+              "type": {
+                "spelling": "RunFlags",
+                "canonical": "QFlags\u003cKIO::ApplicationLauncherJob::RunFlag\u003e"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setSuggestedFileName",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "suggestedFileName",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setStartupId",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "startupId",
+              "type": {
+                "spelling": "const QByteArray \u0026",
+                "canonical": "const QByteArray \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "pid",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "qint64",
+            "canonical": "long long"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "pids",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QList\u003cqint64\u003e",
+            "canonical": "QList\u003clong long\u003e"
+          },
+          "const": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KIO::CommandLauncherJob",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kio/commandlauncherjob.h",
+      "kind": "class",
+      "bases": [
+        "KJob"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "CommandLauncherJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "command",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "CommandLauncherJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "executable",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "args",
+              "type": {
+                "spelling": "const QStringList \u0026",
+                "canonical": "const QList\u003cQString\u003e \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "setCommand",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "command",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "command",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setExecutable",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "executable",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setDesktopName",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "desktopName",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setStartupId",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "startupId",
+              "type": {
+                "spelling": "const QByteArray \u0026",
+                "canonical": "const QByteArray \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setWorkingDirectory",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "workingDirectory",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "workingDirectory",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setProcessEnvironment",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "environment",
+              "type": {
+                "spelling": "const QProcessEnvironment \u0026",
+                "canonical": "const QProcessEnvironment \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "pid",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "qint64",
+            "canonical": "long long"
+          },
+          "const": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KIO::DndPopupMenuPlugin",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kio/dndpopupmenuplugin.h",
+      "kind": "class",
+      "bases": [
+        "QObject"
+      ],
+      "abstract": true,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "DndPopupMenuPlugin",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": false
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "setup",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "popupMenuInfo",
+              "type": {
+                "spelling": "const KFileItemListProperties \u0026",
+                "canonical": "const KFileItemListProperties \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "destination",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QList\u003cQAction *\u003e",
+            "canonical": "QList\u003cQAction *\u003e"
+          },
+          "virtual": true,
+          "pure": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KIO::FavIconRequestJob",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kio/faviconrequestjob.h",
+      "kind": "class",
+      "bases": [
+        "KCompositeJob"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "FavIconRequestJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "hostUrl",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "reload",
+              "type": {
+                "spelling": "KIO::LoadType",
+                "canonical": "KIO::LoadType"
+              },
+              "default": true
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "setIconUrl",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "iconUrl",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "iconFile",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "hostUrl",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QUrl",
+            "canonical": "QUrl"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "slotResult",
+          "kind": "method",
+          "access": "private",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KIO::OpenFileManagerWindowJob",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kio/openfilemanagerwindowjob.h",
+      "kind": "class",
+      "bases": [
+        "KJob"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [
+        {
+          "name": "Errors",
+          "scope": "KIO::OpenFileManagerWindowJob",
+          "scoped": false,
+          "underlying": "unsigned int",
+          "values": [
+            {
+              "name": "NoValidUrlsError",
+              "value": 100
+            },
+            {
+              "name": "LaunchFailedError",
+              "value": 101
+            }
+          ]
+        }
+      ],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "OpenFileManagerWindowJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "highlightUrls",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QList\u003cQUrl\u003e",
+            "canonical": "QList\u003cQUrl\u003e"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setHighlightUrls",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "highlightUrls",
+              "type": {
+                "spelling": "const QList\u003cQUrl\u003e \u0026",
+                "canonical": "const QList\u003cQUrl\u003e \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "startupId",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QByteArray",
+            "canonical": "QByteArray"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setStartupId",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "startupId",
+              "type": {
+                "spelling": "const QByteArray \u0026",
+                "canonical": "const QByteArray \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KIO::OpenUrlJob",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kio/openurljob.h",
+      "kind": "class",
+      "bases": [
+        "KCompositeJob"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "OpenUrlJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "OpenUrlJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "mimeType",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "url",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QUrl",
+            "canonical": "QUrl"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setDeleteTemporaryFile",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "b",
+              "type": {
+                "spelling": "bool",
+                "canonical": "bool"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setSuggestedFileName",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "suggestedFileName",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setStartupId",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "startupId",
+              "type": {
+                "spelling": "const QByteArray \u0026",
+                "canonical": "const QByteArray \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setRunExecutables",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "allow",
+              "type": {
+                "spelling": "bool",
+                "canonical": "bool"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setShowOpenOrExecuteDialog",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "b",
+              "type": {
+                "spelling": "bool",
+                "canonical": "bool"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setEnableExternalBrowser",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "b",
+              "type": {
+                "spelling": "bool",
+                "canonical": "bool"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setFollowRedirections",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "b",
+              "type": {
+                "spelling": "bool",
+                "canonical": "bool"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "isExecutableFile",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "mimetypeName",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "mimeTypeFound",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "mimeType",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "doKill",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "slotResult",
+          "kind": "method",
+          "access": "private",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KIO::OpenWithHandlerInterface",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kio/openwithhandlerinterface.h",
+      "kind": "class",
+      "bases": [
+        "QObject"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "protected",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "OpenWithHandlerInterface",
+          "kind": "ctor",
+          "access": "protected",
+          "params": [
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "promptUserForApplication",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "urls",
+              "type": {
+                "spelling": "const QList\u003cQUrl\u003e \u0026",
+                "canonical": "const QList\u003cQUrl\u003e \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "mimeType",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "serviceSelected",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "service",
+              "type": {
+                "spelling": "const KService::Ptr \u0026",
+                "canonical": "const QExplicitlySharedDataPointer\u003cKService\u003e \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "canceled",
+          "kind": "signal",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "handled",
+          "kind": "signal",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KIO::PreviewJob",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kio/previewjob.h",
+      "kind": "class",
+      "bases": [
+        "KIO::Job"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [
+        {
+          "name": "ScaleType",
+          "scope": "KIO::PreviewJob",
+          "scoped": false,
+          "underlying": "unsigned int",
+          "values": [
+            {
+              "name": "Unscaled",
+              "value": 0
+            },
+            {
+              "name": "Scaled",
+              "value": 1
+            },
+            {
+              "name": "ScaledAndCached",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "PreviewJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "items",
+              "type": {
+                "spelling": "const KFileItemList \u0026",
+                "canonical": "const KFileItemList \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "size",
+              "type": {
+                "spelling": "const QSize \u0026",
+                "canonical": "const QSize \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "enabledPlugins",
+              "type": {
+                "spelling": "const QStringList *",
+                "canonical": "const QList\u003cQString\u003e *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "setScaleType",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "type",
+              "type": {
+                "spelling": "ScaleType",
+                "canonical": "KIO::PreviewJob::ScaleType"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "scaleType",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "ScaleType",
+            "canonical": "KIO::PreviewJob::ScaleType"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "removeItem",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "deprecated": true,
+          "variadic": false
+        },
+        {
+          "name": "setIgnoreMaximumSize",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "ignoreSize",
+              "type": {
+                "spelling": "bool",
+                "canonical": "bool"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setSequenceIndex",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "index",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "sequenceIndex",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "int",
+            "canonical": "int"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "sequenceIndexWraparoundPoint",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "float",
+            "canonical": "float"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "handlesSequences",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setDevicePixelRatio",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "dpr",
+              "type": {
+                "spelling": "qreal",
+                "canonical": "double"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "availablePlugins",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QStringList",
+            "canonical": "QList\u003cQString\u003e"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "availableThumbnailerPlugins",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QList\u003cKPluginMetaData\u003e",
+            "canonical": "QList\u003cKPluginMetaData\u003e"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "defaultPlugins",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QStringList",
+            "canonical": "QList\u003cQString\u003e"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "supportedMimeTypes",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QStringList",
+            "canonical": "QList\u003cQString\u003e"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "gotPreview",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "item",
+              "type": {
+                "spelling": "const KFileItem \u0026",
+                "canonical": "const KFileItem \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "preview",
+              "type": {
+                "spelling": "const QPixmap \u0026",
+                "canonical": "const QPixmap \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "failed",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "item",
+              "type": {
+                "spelling": "const KFileItem \u0026",
+                "canonical": "const KFileItem \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "generated",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "item",
+              "type": {
+                "spelling": "const KFileItem \u0026",
+                "canonical": "const KFileItem \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "preview",
+              "type": {
+                "spelling": "const QImage \u0026",
+                "canonical": "const QImage \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "slotResult",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "doKill",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "setDefaultDevicePixelRatio",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "devicePixelRatio",
+              "type": {
+                "spelling": "qreal",
+                "canonical": "double"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "static": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KIO::ThumbnailCreator",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kio/thumbnailcreator.h",
+      "kind": "class",
+      "bases": [
+        "QObject"
+      ],
+      "abstract": true,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "ThumbnailCreator",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": false
+            },
+            {
+              "name": "args",
+              "type": {
+                "spelling": "const QVariantList \u0026",
+                "canonical": "const QList\u003cQVariant\u003e \u0026"
+              },
+              "default": false
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "create",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "request",
+              "type": {
+                "spelling": "const ThumbnailRequest \u0026",
+                "canonical": "const KIO::ThumbnailRequest \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "ThumbnailResult",
+            "canonical": "KIO::ThumbnailResult"
+          },
+          "virtual": true,
+          "pure": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KIO::ThumbnailRequest",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kio/thumbnailcreator.h",
+      "kind": "class",
+      "bases": [],
+      "abstract": false,
+      "qobject": false,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": false
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "ThumbnailRequest",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "targetSize",
+              "type": {
+                "spelling": "const QSize \u0026",
+                "canonical": "const QSize \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "mimeType",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "dpr",
+              "type": {
+                "spelling": "qreal",
+                "canonical": "double"
+              },
+              "default": false
+            },
+            {
+              "name": "sequenceIndex",
+              "type": {
+                "spelling": "float",
+                "canonical": "float"
+              },
+              "default": false
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "ThumbnailRequest",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "",
+              "type": {
+                "spelling": "const ThumbnailRequest \u0026",
+                "canonical": "const KIO::ThumbnailRequest \u0026"
+              },
+              "default": false
+            }
+          ],
+          "variadic": false,
+          "copy": true
+        },
+        {
+          "name": "url",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QUrl",
+            "canonical": "QUrl"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "targetSize",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QSize",
+            "canonical": "QSize"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "mimeType",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "devicePixelRatio",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "qreal",
+            "canonical": "double"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "sequenceIndex",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "float",
+            "canonical": "float"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "maximumFileSize",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "filesize_t",
+            "canonical": "unsigned long long"
+          },
+          "static": true,
+          "variadic": false
+        }
+      ],
+      "dropped": [
+        {
+          "kind": "operator",
+          "name": "operator=(const ThumbnailRequest \u0026)"
+        }
+      ]
+    },
+    {
+      "name": "KIO::ThumbnailResult",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kio/thumbnailcreator.h",
+      "kind": "class",
+      "bases": [],
+      "abstract": false,
+      "qobject": false,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": false
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "ThumbnailResult",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "",
+              "type": {
+                "spelling": "const ThumbnailResult \u0026",
+                "canonical": "const KIO::ThumbnailResult \u0026"
+              },
+              "default": false
+            }
+          ],
+          "variadic": false,
+          "copy": true
+        },
+        {
+          "name": "image",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QImage",
+            "canonical": "QImage"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "isValid",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "sequenceIndexWraparoundPoint",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "float",
+            "canonical": "float"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setSequenceIndexWraparoundPoint",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "wraparoundPoint",
+              "type": {
+                "spelling": "float",
+                "canonical": "float"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "pass",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "image",
+              "type": {
+                "spelling": "const QImage \u0026",
+                "canonical": "const QImage \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "ThumbnailResult",
+            "canonical": "KIO::ThumbnailResult"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "fail",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "ThumbnailResult",
+            "canonical": "KIO::ThumbnailResult"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "ThumbnailResult",
+          "kind": "ctor",
+          "access": "private",
+          "params": [],
+          "variadic": false,
+          "default_ctor": true
+        }
+      ],
+      "dropped": [
+        {
+          "kind": "operator",
+          "name": "operator=(const ThumbnailResult \u0026)"
+        }
+      ]
+    },
+    {
+      "name": "KTerminalLauncherJob",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kterminallauncherjob.h",
+      "kind": "class",
+      "bases": [
+        "KJob"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "KTerminalLauncherJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "command",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "setWorkingDirectory",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "workingDirectory",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setStartupId",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "startupId",
+              "type": {
+                "spelling": "const QByteArray \u0026",
+                "canonical": "const QByteArray \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setProcessEnvironment",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "environment",
+              "type": {
+                "spelling": "const QProcessEnvironment \u0026",
+                "canonical": "const QProcessEnvironment \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "prepare",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KUriFilter",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kurifilter.h",
+      "kind": "class",
+      "bases": [],
+      "abstract": false,
+      "qobject": false,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": false
+      },
+      "enums": [
+        {
+          "name": "SearchFilterType",
+          "scope": "KUriFilter",
+          "scoped": false,
+          "underlying": "unsigned int",
+          "values": [
+            {
+              "name": "NormalTextFilter",
+              "value": 1
+            },
+            {
+              "name": "WebShortcutFilter",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "SearchFilterTypes",
+          "enum": "KUriFilter::SearchFilterType"
+        }
+      ],
+      "methods": [
+        {
+          "name": "self",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "KUriFilter *",
+            "canonical": "KUriFilter *"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "filterUri",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "data",
+              "type": {
+                "spelling": "KUriFilterData \u0026",
+                "canonical": "KUriFilterData \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "filters",
+              "type": {
+                "spelling": "const QStringList \u0026",
+                "canonical": "const QList\u003cQString\u003e \u0026"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false
+        },
+        {
+          "name": "filterUri",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "uri",
+              "type": {
+                "spelling": "QUrl \u0026",
+                "canonical": "QUrl \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "filters",
+              "type": {
+                "spelling": "const QStringList \u0026",
+                "canonical": "const QList\u003cQString\u003e \u0026"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false
+        },
+        {
+          "name": "filterUri",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "uri",
+              "type": {
+                "spelling": "QString \u0026",
+                "canonical": "QString \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "filters",
+              "type": {
+                "spelling": "const QStringList \u0026",
+                "canonical": "const QList\u003cQString\u003e \u0026"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false
+        },
+        {
+          "name": "filteredUri",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "uri",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "filters",
+              "type": {
+                "spelling": "const QStringList \u0026",
+                "canonical": "const QList\u003cQString\u003e \u0026"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "QUrl",
+            "canonical": "QUrl"
+          },
+          "variadic": false
+        },
+        {
+          "name": "filteredUri",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "uri",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "filters",
+              "type": {
+                "spelling": "const QStringList \u0026",
+                "canonical": "const QList\u003cQString\u003e \u0026"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "variadic": false
+        },
+        {
+          "name": "filterSearchUri",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "data",
+              "type": {
+                "spelling": "KUriFilterData \u0026",
+                "canonical": "KUriFilterData \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "types",
+              "type": {
+                "spelling": "SearchFilterTypes",
+                "canonical": "QFlags\u003cKUriFilter::SearchFilterType\u003e"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false
+        },
+        {
+          "name": "pluginNames",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QStringList",
+            "canonical": "QList\u003cQString\u003e"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "KUriFilter",
+          "kind": "ctor",
+          "access": "protected",
+          "params": [],
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KUriFilterData",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kurifilter.h",
+      "kind": "class",
+      "bases": [],
+      "abstract": false,
+      "qobject": false,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": false
+      },
+      "enums": [
+        {
+          "name": "UriTypes",
+          "scope": "KUriFilterData",
+          "scoped": false,
+          "underlying": "unsigned int",
+          "values": [
+            {
+              "name": "NetProtocol",
+              "value": 0
+            },
+            {
+              "name": "LocalFile",
+              "value": 1
+            },
+            {
+              "name": "LocalDir",
+              "value": 2
+            },
+            {
+              "name": "Executable",
+              "value": 3
+            },
+            {
+              "name": "Help",
+              "value": 4
+            },
+            {
+              "name": "Shell",
+              "value": 5
+            },
+            {
+              "name": "Blocked",
+              "value": 6
+            },
+            {
+              "name": "Error",
+              "value": 7
+            },
+            {
+              "name": "Unknown",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "name": "SearchFilterOption",
+          "scope": "KUriFilterData",
+          "scoped": false,
+          "underlying": "unsigned int",
+          "values": [
+            {
+              "name": "SearchFilterOptionNone",
+              "value": 0
+            },
+            {
+              "name": "RetrieveSearchProvidersOnly",
+              "value": 1
+            },
+            {
+              "name": "RetrievePreferredSearchProvidersOnly",
+              "value": 2
+            },
+            {
+              "name": "RetrieveAvailableSearchProvidersOnly",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "SearchFilterOptions",
+          "enum": "KUriFilterData::SearchFilterOption"
+        }
+      ],
+      "methods": [
+        {
+          "name": "KUriFilterData",
+          "kind": "ctor",
+          "access": "public",
+          "params": [],
+          "variadic": false
+        },
+        {
+          "name": "KUriFilterData",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "KUriFilterData",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "KUriFilterData",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "other",
+              "type": {
+                "spelling": "const KUriFilterData \u0026",
+                "canonical": "const KUriFilterData \u0026"
+              },
+              "default": false
+            }
+          ],
+          "variadic": false,
+          "copy": true
+        },
+        {
+          "name": "uri",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QUrl",
+            "canonical": "QUrl"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "errorMsg",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "uriType",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "UriTypes",
+            "canonical": "KUriFilterData::UriTypes"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "absolutePath",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "hasAbsolutePath",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "argsAndOptions",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "hasArgsAndOptions",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "checkForExecutables",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "typedString",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "searchTerm",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "searchTermSeparator",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QChar",
+            "canonical": "QChar"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "searchProvider",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "preferredSearchProviders",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QStringList",
+            "canonical": "QList\u003cQString\u003e"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "queryForSearchProvider",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "provider",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "KUriFilterSearchProvider",
+            "canonical": "KUriFilterSearchProvider"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "queryForPreferredSearchProvider",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "provider",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "allQueriesForSearchProvider",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "provider",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QStringList",
+            "canonical": "QList\u003cQString\u003e"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "iconNameForPreferredSearchProvider",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "provider",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "alternateSearchProviders",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QStringList",
+            "canonical": "QList\u003cQString\u003e"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "alternateDefaultSearchProvider",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "defaultUrlScheme",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "searchFilteringOptions",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "SearchFilterOptions",
+            "canonical": "QFlags\u003cKUriFilterData::SearchFilterOption\u003e"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "iconName",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setCheckForExecutables",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "check",
+              "type": {
+                "spelling": "bool",
+                "canonical": "bool"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setData",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QUrl \u0026",
+                "canonical": "const QUrl \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setData",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "url",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setAbsolutePath",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "abs_path",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setAlternateSearchProviders",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "providers",
+              "type": {
+                "spelling": "const QStringList \u0026",
+                "canonical": "const QList\u003cQString\u003e \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setAlternateDefaultSearchProvider",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "provider",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setDefaultUrlScheme",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setSearchFilteringOptions",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "options",
+              "type": {
+                "spelling": "SearchFilterOptions",
+                "canonical": "QFlags\u003cKUriFilterData::SearchFilterOption\u003e"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        }
+      ],
+      "dropped": [
+        {
+          "kind": "operator",
+          "name": "operator=(const QUrl \u0026)"
+        },
+        {
+          "kind": "operator",
+          "name": "operator=(const QString \u0026)"
+        }
+      ]
+    },
+    {
+      "name": "KUriFilterSearchProvider",
+      "fields": [],
+      "module": "KIOGui",
+      "header": "kurifilter.h",
+      "kind": "class",
+      "bases": [],
+      "abstract": false,
+      "qobject": false,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "KUriFilterSearchProvider",
+          "kind": "ctor",
+          "access": "public",
+          "params": [],
+          "variadic": false
+        },
+        {
+          "name": "KUriFilterSearchProvider",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "",
+              "type": {
+                "spelling": "const KUriFilterSearchProvider \u0026",
+                "canonical": "const KUriFilterSearchProvider \u0026"
+              },
+              "default": false
+            }
+          ],
+          "variadic": false,
+          "copy": true
+        },
+        {
+          "name": "desktopEntryName",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "name",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "iconName",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "keys",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QStringList",
+            "canonical": "QList\u003cQString\u003e"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "defaultKey",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setDesktopEntryName",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setIconName",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setKeys",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "",
+              "type": {
+                "spelling": "const QStringList \u0026",
+                "canonical": "const QList\u003cQString\u003e \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setName",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        }
+      ],
+      "dropped": [
+        {
+          "kind": "operator",
+          "name": "operator=(const KUriFilterSearchProvider \u0026)"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "flags": [],
+  "functions": [
+    {
+      "name": "filePreview",
+      "scope": "KIO",
+      "header": "kio/previewjob.h",
+      "params": [
+        {
+          "name": "items",
+          "type": {
+            "spelling": "const KFileItemList \u0026",
+            "canonical": "const KFileItemList \u0026"
+          },
+          "default": false
+        },
+        {
+          "name": "size",
+          "type": {
+            "spelling": "const QSize \u0026",
+            "canonical": "const QSize \u0026"
+          },
+          "default": false
+        },
+        {
+          "name": "enabledPlugins",
+          "type": {
+            "spelling": "const QStringList *",
+            "canonical": "const QList\u003cQString\u003e *"
+          },
+          "default": true
+        }
+      ],
+      "return": {
+        "spelling": "PreviewJob *",
+        "canonical": "KIO::PreviewJob *"
+      },
+      "variadic": false
+    },
+    {
+      "name": "highlightInFileManager",
+      "scope": "KIO",
+      "header": "kio/openfilemanagerwindowjob.h",
+      "params": [
+        {
+          "name": "urls",
+          "type": {
+            "spelling": "const QList\u003cQUrl\u003e \u0026",
+            "canonical": "const QList\u003cQUrl\u003e \u0026"
+          },
+          "default": false
+        },
+        {
+          "name": "asn",
+          "type": {
+            "spelling": "const QByteArray \u0026",
+            "canonical": "const QByteArray \u0026"
+          },
+          "default": true
+        }
+      ],
+      "return": {
+        "spelling": "OpenFileManagerWindowJob *",
+        "canonical": "KIO::OpenFileManagerWindowJob *"
+      },
+      "variadic": false
+    }
+  ]
+}

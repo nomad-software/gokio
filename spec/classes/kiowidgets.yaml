@@ -1,0 +1,37 @@
+module: KIOWidgets
+package: kiowidgets
+classes:
+  KBuildSycocaProgressDialog:
+    no-construct: true
+  KDirLister: {}
+  KDirModel: {}
+  KFile:
+    no-construct: true
+  KFileItemActions: {}
+  KFileItemDelegate: {}
+  KIO::DeleteOrTrashJob: {}
+  KIO::DropJob:
+    no-construct: true
+  KIO::FileUndoManager:
+    no-construct: true
+  KIO::FileUndoManager::UiInterface: {}
+  KIO::JobUiDelegate: {}
+  KIO::KUriFilterSearchProviderActions: {}
+  KIO::PasteJob:
+    no-construct: true
+  KIO::RenameDialog: {}
+  KIO::RenameFileDialog: {}
+  KIO::RenameFileWarningDialog: {}
+  KIO::SkipDialog: {}
+  KIO::WidgetsAskUserActionHandler: {}
+  KOpenWithDialog: {}
+  KPropertiesDialog: {}
+  KPropertiesDialogPlugin: {}
+  KShellCompletion: {}
+  KSslCertificateBox: {}
+  KSslInfoDialog: {}
+  KUrlComboBox: {}
+  KUrlComboRequester: {}
+  KUrlCompletion: {}
+  KUrlRequester: {}
+  KUrlRequesterDialog: {}

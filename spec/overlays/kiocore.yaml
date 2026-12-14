@@ -1,0 +1,256 @@
+KIO:
+  batchRename:
+    return: parented
+    reviewed: true
+  batchRenameWithFunction:
+    return: parented
+    reviewed: true
+  chmod:
+    return: parented
+    reviewed: true
+  chown:
+    return: parented
+    reviewed: true
+  copy:
+    return: parented
+    reviewed: true
+  copyAs:
+    return: parented
+    reviewed: true
+  createDefaultJobUiDelegate:
+    return: transfer-to-go
+    reviewed: true
+  davMkCol:
+    return: parented
+    reviewed: true
+  davPropFind:
+    return: parented
+    reviewed: true
+  davPropPatch:
+    return: parented
+    reviewed: true
+  davReport:
+    return: parented
+    reviewed: true
+  davSearch:
+    return: parented
+    reviewed: true
+  defaultJobUiDelegateExtension:
+    return: borrowed
+    reviewed: true
+  defaultJobUiDelegateFactory:
+    return: borrowed
+    reviewed: true
+  del:
+    return: parented
+    reviewed: true
+  directorySize:
+    return: parented
+    reviewed: true
+  emptyTrash:
+    return: parented
+    reviewed: true
+  fileSystemFreeSpace:
+    return: parented
+    reviewed: true
+  file_copy:
+    return: parented
+    reviewed: true
+  file_delete:
+    return: parented
+    reviewed: true
+  file_move:
+    return: parented
+    reviewed: true
+  get:
+    return: parented
+    reviewed: true
+  getJobTracker:
+    return: borrowed
+    reviewed: true
+  http_delete:
+    return: parented
+    reviewed: true
+  http_post:
+    return: parented
+    reviewed: true
+  link:
+    return: parented
+    reviewed: true
+  linkAs:
+    return: parented
+    reviewed: true
+  listDir:
+    return: parented
+    reviewed: true
+  listRecursive:
+    return: parented
+    reviewed: true
+  mimetype:
+    return: parented
+    reviewed: true
+  mkdir:
+    return: parented
+    reviewed: true
+  mkpath:
+    return: parented
+    reviewed: true
+  mostLocalUrl:
+    return: parented
+    reviewed: true
+  mount:
+    return: parented
+    reviewed: true
+  move:
+    return: parented
+    reviewed: true
+  moveAs:
+    return: parented
+    reviewed: true
+  open:
+    return: parented
+    reviewed: true
+  put:
+    return: parented
+    reviewed: true
+  rename:
+    return: parented
+    reviewed: true
+  restoreFromTrash:
+    return: parented
+    reviewed: true
+  rmdir:
+    return: parented
+    reviewed: true
+  setDefaultJobUiDelegateExtension:
+    args: { extension: borrowed }
+    reviewed: true
+  setDefaultJobUiDelegateFactory:
+    args: { factory: borrowed }
+    reviewed: true
+  setJobTracker:
+    args: { tracker: borrowed }
+    reviewed: true
+  setModificationTime:
+    return: parented
+    reviewed: true
+  special:
+    return: parented
+    reviewed: true
+  stat:
+    return: parented
+    reviewed: true
+  storedGet:
+    return: parented
+    reviewed: true
+  storedHttpPost:
+    return: parented
+    reviewed: true
+  storedPut:
+    return: parented
+    reviewed: true
+  symlink:
+    return: parented
+    reviewed: true
+  trash:
+    return: parented
+    reviewed: true
+  unmount:
+    return: parented
+    reviewed: true
+
+AskUserActionInterface:
+  askUserRename:
+    args: { job: borrowed }
+    reviewed: true
+  askUserSkip:
+    args: { job: borrowed }
+    reviewed: true
+
+JobUiDelegateFactory:
+  createDelegate():
+    return: transfer-to-go
+    reviewed: true
+    test: |
+      f := kiocore.DefaultJobUiDelegateFactory()
+      if f == nil {
+          return
+      }
+      d := f.CreateDelegate()
+      if d != nil {
+          if got := d.Ownership(); got != kcoreaddons.Owned {
+              t.Errorf("got %v, want Owned", got)
+          }
+          d.Delete()
+      }
+  createDelegate(KJobUiDelegate::Flags, QWidget*):
+    return: transfer-to-go
+    reviewed: true
+    test: |
+      f := kiocore.DefaultJobUiDelegateFactory()
+      if f == nil {
+          return
+      }
+      d := f.CreateDelegateWithFlag(0, nil)
+      if d != nil {
+          if got := d.Ownership(); got != kcoreaddons.Owned {
+              t.Errorf("got %v, want Owned", got)
+          }
+          d.Delete()
+      }
+
+Job:
+  uiDelegateExtension:
+    return: borrowed
+    reviewed: true
+  setUiDelegateExtension:
+    args: { extension: borrowed }
+    reviewed: true
+  setParentJob:
+    args: { parentJob: borrowed }
+    reviewed: true
+  parentJob:
+    return: borrowed
+    reviewed: true
+  detailedErrorStrings:
+    no-full: "optional const QUrl* parameter; use DetailedErrorStrings()"
+
+KFileItem:
+  mostLocalUrl:
+    args: { local: out }
+    reviewed: true
+
+KACL:
+  maskPermissions:
+    args: { exists: out }
+    reviewed: true
+  namedUserPermissions:
+    args: { exists: out }
+    reviewed: true
+  namedGroupPermissions:
+    args: { exists: out }
+    reviewed: true
+
+KSambaShare:
+  instance:
+    return: borrowed
+    reviewed: true
+
+RestoreJob:
+  trashUrls:
+    skip: "declared in restorejob.h without KIOCORE_EXPORT in libKF6KIOCore.so"
+
+TransferJob:
+  dataReq:
+    skip: "signal takes mutable QByteArray& buffer"
+
+UntrustedProgramHandlerInterface:
+  showUntrustedProgramWarning:
+    args: { job: borrowed }
+    reviewed: true
+  makeServiceFileExecutable:
+    args: { errorString: out }
+    reviewed: true
+  setExecuteBit:
+    args: { errorString: out }
+    reviewed: true

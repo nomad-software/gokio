@@ -1,0 +1,21 @@
+module: KIOGui
+package: kiogui
+classes:
+  KCoreUrlNavigator: {}
+  KEMailClientLauncherJob: {}
+  KIO::ApplicationLauncherJob: {}
+  KIO::CommandLauncherJob: {}
+  KIO::FavIconRequestJob: {}
+  KIO::OpenFileManagerWindowJob: {}
+  KIO::OpenUrlJob: {}
+  KIO::OpenWithHandlerInterface:
+    no-construct: true
+  KIO::PreviewJob:
+    no-construct: true
+  KTerminalLauncherJob: {}
+  KUriFilter:
+    no-construct: true
+  KUriFilterData:
+    kind: value
+  KUriFilterSearchProvider:
+    kind: value

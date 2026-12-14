@@ -1,0 +1,2158 @@
+{
+  "module": "KCoreAddons",
+  "kio_version": "6.33.0",
+  "qt_version": "6.12.1",
+  "classes": [
+    {
+      "name": "KCompositeJob",
+      "fields": [],
+      "module": "KCoreAddons",
+      "header": "kcompositejob.h",
+      "kind": "class",
+      "bases": [
+        "KJob"
+      ],
+      "abstract": true,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "KCompositeJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "addSubjob",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "removeSubjob",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "hasSubjobs",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "subjobs",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "const QList\u003cKJob *\u003e \u0026",
+            "canonical": "const QList\u003cKJob *\u003e \u0026"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "clearSubjobs",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "slotResult",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "slotInfoMessage",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "message",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "KCompositeJob",
+          "kind": "ctor",
+          "access": "protected",
+          "params": [
+            {
+              "name": "dd",
+              "type": {
+                "spelling": "KCompositeJobPrivate \u0026",
+                "canonical": "KCompositeJobPrivate \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": false
+            }
+          ],
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KJob",
+      "fields": [],
+      "module": "KCoreAddons",
+      "header": "kjob.h",
+      "kind": "class",
+      "bases": [
+        "QObject"
+      ],
+      "abstract": true,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [
+        {
+          "name": "Unit",
+          "scope": "KJob",
+          "scoped": false,
+          "underlying": "unsigned int",
+          "values": [
+            {
+              "name": "Bytes",
+              "value": 0
+            },
+            {
+              "name": "Files",
+              "value": 1
+            },
+            {
+              "name": "Directories",
+              "value": 2
+            },
+            {
+              "name": "Items",
+              "value": 3
+            },
+            {
+              "name": "UnitsCount",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "name": "Capability",
+          "scope": "KJob",
+          "scoped": false,
+          "underlying": "unsigned int",
+          "values": [
+            {
+              "name": "NoCapabilities",
+              "value": 0
+            },
+            {
+              "name": "Killable",
+              "value": 1
+            },
+            {
+              "name": "Suspendable",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "name": "KillVerbosity",
+          "scope": "KJob",
+          "scoped": false,
+          "underlying": "unsigned int",
+          "values": [
+            {
+              "name": "Quietly",
+              "value": 0
+            },
+            {
+              "name": "EmitResult",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "(unnamed enum at /usr/include/KF6/KCoreAddons/kjob.h:312:5)",
+          "scope": "KJob",
+          "scoped": false,
+          "underlying": "unsigned int",
+          "values": [
+            {
+              "name": "NoError",
+              "value": 0
+            },
+            {
+              "name": "KilledJobError",
+              "value": 1
+            },
+            {
+              "name": "UserDefinedError",
+              "value": 100
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "Capabilities",
+          "enum": "KJob::Capability"
+        }
+      ],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "KJob",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "setUiDelegate",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "delegate",
+              "type": {
+                "spelling": "KJobUiDelegate *",
+                "canonical": "KJobUiDelegate *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "uiDelegate",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "KJobUiDelegate *",
+            "canonical": "KJobUiDelegate *"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "capabilities",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "Capabilities",
+            "canonical": "QFlags\u003cKJob::Capability\u003e"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "isSuspended",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "start",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "pure": true,
+          "variadic": false
+        },
+        {
+          "name": "kill",
+          "kind": "slot",
+          "access": "public",
+          "params": [
+            {
+              "name": "verbosity",
+              "type": {
+                "spelling": "KJob::KillVerbosity",
+                "canonical": "KJob::KillVerbosity"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false
+        },
+        {
+          "name": "suspend",
+          "kind": "slot",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false
+        },
+        {
+          "name": "resume",
+          "kind": "slot",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false
+        },
+        {
+          "name": "doKill",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "doSuspend",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "doResume",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "setCapabilities",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "capabilities",
+              "type": {
+                "spelling": "Capabilities",
+                "canonical": "QFlags\u003cKJob::Capability\u003e"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "exec",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "variadic": false
+        },
+        {
+          "name": "error",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "int",
+            "canonical": "int"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "errorText",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "errorString",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "processedAmount",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "unit",
+              "type": {
+                "spelling": "Unit",
+                "canonical": "KJob::Unit"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "qulonglong",
+            "canonical": "unsigned long long"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "totalAmount",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "unit",
+              "type": {
+                "spelling": "Unit",
+                "canonical": "KJob::Unit"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "qulonglong",
+            "canonical": "unsigned long long"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "percent",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "unsigned long",
+            "canonical": "unsigned long"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setAutoDelete",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "autodelete",
+              "type": {
+                "spelling": "bool",
+                "canonical": "bool"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "isAutoDelete",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setFinishedNotificationHidden",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "hide",
+              "type": {
+                "spelling": "bool",
+                "canonical": "bool"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "isFinishedNotificationHidden",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "isStartedWithExec",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "elapsedTime",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "qint64",
+            "canonical": "long long"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "finished",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "",
+              "type": {
+                "spelling": "QPrivateSignal",
+                "canonical": "KJob::QPrivateSignal"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "suspended",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "",
+              "type": {
+                "spelling": "QPrivateSignal",
+                "canonical": "KJob::QPrivateSignal"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "resumed",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "",
+              "type": {
+                "spelling": "QPrivateSignal",
+                "canonical": "KJob::QPrivateSignal"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "result",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "",
+              "type": {
+                "spelling": "QPrivateSignal",
+                "canonical": "KJob::QPrivateSignal"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "description",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "title",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "field1",
+              "type": {
+                "spelling": "const std::pair\u003cQString, QString\u003e \u0026",
+                "canonical": "const std::pair\u003cQString, QString\u003e \u0026"
+              },
+              "default": true
+            },
+            {
+              "name": "field2",
+              "type": {
+                "spelling": "const std::pair\u003cQString, QString\u003e \u0026",
+                "canonical": "const std::pair\u003cQString, QString\u003e \u0026"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "infoMessage",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "message",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "warning",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "message",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "totalAmountChanged",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "unit",
+              "type": {
+                "spelling": "KJob::Unit",
+                "canonical": "KJob::Unit"
+              },
+              "default": false
+            },
+            {
+              "name": "amount",
+              "type": {
+                "spelling": "qulonglong",
+                "canonical": "unsigned long long"
+              },
+              "default": false
+            },
+            {
+              "name": "",
+              "type": {
+                "spelling": "QPrivateSignal",
+                "canonical": "KJob::QPrivateSignal"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "processedAmountChanged",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "unit",
+              "type": {
+                "spelling": "KJob::Unit",
+                "canonical": "KJob::Unit"
+              },
+              "default": false
+            },
+            {
+              "name": "amount",
+              "type": {
+                "spelling": "qulonglong",
+                "canonical": "unsigned long long"
+              },
+              "default": false
+            },
+            {
+              "name": "",
+              "type": {
+                "spelling": "QPrivateSignal",
+                "canonical": "KJob::QPrivateSignal"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "totalSize",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "size",
+              "type": {
+                "spelling": "qulonglong",
+                "canonical": "unsigned long long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "processedSize",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "size",
+              "type": {
+                "spelling": "qulonglong",
+                "canonical": "unsigned long long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "percentChanged",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "percent",
+              "type": {
+                "spelling": "unsigned long",
+                "canonical": "unsigned long"
+              },
+              "default": false
+            },
+            {
+              "name": "",
+              "type": {
+                "spelling": "QPrivateSignal",
+                "canonical": "KJob::QPrivateSignal"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "speed",
+          "kind": "signal",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "speed",
+              "type": {
+                "spelling": "unsigned long",
+                "canonical": "unsigned long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "isFinished",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setError",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "errorCode",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setErrorText",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "errorText",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setProcessedAmount",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "unit",
+              "type": {
+                "spelling": "Unit",
+                "canonical": "KJob::Unit"
+              },
+              "default": false
+            },
+            {
+              "name": "amount",
+              "type": {
+                "spelling": "qulonglong",
+                "canonical": "unsigned long long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setTotalAmount",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "unit",
+              "type": {
+                "spelling": "Unit",
+                "canonical": "KJob::Unit"
+              },
+              "default": false
+            },
+            {
+              "name": "amount",
+              "type": {
+                "spelling": "qulonglong",
+                "canonical": "unsigned long long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setProgressUnit",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "unit",
+              "type": {
+                "spelling": "Unit",
+                "canonical": "KJob::Unit"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "setPercent",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "percentage",
+              "type": {
+                "spelling": "unsigned long",
+                "canonical": "unsigned long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "emitResult",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "emitErrorResult",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "errorCode",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            },
+            {
+              "name": "errorText",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": true
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "emitPercent",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "processedAmount",
+              "type": {
+                "spelling": "qulonglong",
+                "canonical": "unsigned long long"
+              },
+              "default": false
+            },
+            {
+              "name": "totalAmount",
+              "type": {
+                "spelling": "qulonglong",
+                "canonical": "unsigned long long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "emitSpeed",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "speed",
+              "type": {
+                "spelling": "unsigned long",
+                "canonical": "unsigned long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "startElapsedTimer",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "KJob",
+          "kind": "ctor",
+          "access": "protected",
+          "params": [
+            {
+              "name": "dd",
+              "type": {
+                "spelling": "KJobPrivate \u0026",
+                "canonical": "KJobPrivate \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": false
+            }
+          ],
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KJobTrackerInterface",
+      "fields": [],
+      "module": "KCoreAddons",
+      "header": "kjobtrackerinterface.h",
+      "kind": "class",
+      "bases": [
+        "QObject"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [],
+      "flags": [],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "KJobTrackerInterface",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "parent",
+              "type": {
+                "spelling": "QObject *",
+                "canonical": "QObject *"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "registerJob",
+          "kind": "slot",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "unregisterJob",
+          "kind": "slot",
+          "access": "public",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "finished",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "suspended",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "resumed",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "description",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "title",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "field1",
+              "type": {
+                "spelling": "const std::pair\u003cQString, QString\u003e \u0026",
+                "canonical": "const std::pair\u003cQString, QString\u003e \u0026"
+              },
+              "default": false
+            },
+            {
+              "name": "field2",
+              "type": {
+                "spelling": "const std::pair\u003cQString, QString\u003e \u0026",
+                "canonical": "const std::pair\u003cQString, QString\u003e \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "infoMessage",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "message",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "warning",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "message",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "totalAmount",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "unit",
+              "type": {
+                "spelling": "KJob::Unit",
+                "canonical": "KJob::Unit"
+              },
+              "default": false
+            },
+            {
+              "name": "amount",
+              "type": {
+                "spelling": "qulonglong",
+                "canonical": "unsigned long long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "processedAmount",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "unit",
+              "type": {
+                "spelling": "KJob::Unit",
+                "canonical": "KJob::Unit"
+              },
+              "default": false
+            },
+            {
+              "name": "amount",
+              "type": {
+                "spelling": "qulonglong",
+                "canonical": "unsigned long long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "percent",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "percent",
+              "type": {
+                "spelling": "unsigned long",
+                "canonical": "unsigned long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "speed",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "value",
+              "type": {
+                "spelling": "unsigned long",
+                "canonical": "unsigned long"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "name": "KJobUiDelegate",
+      "fields": [],
+      "module": "KCoreAddons",
+      "header": "kjobuidelegate.h",
+      "kind": "class",
+      "bases": [
+        "QObject"
+      ],
+      "abstract": false,
+      "qobject": true,
+      "gadget": false,
+      "dtor": {
+        "access": "public",
+        "virtual": true
+      },
+      "enums": [
+        {
+          "name": "Flag",
+          "scope": "KJobUiDelegate",
+          "scoped": false,
+          "underlying": "unsigned int",
+          "values": [
+            {
+              "name": "AutoHandlingDisabled",
+              "value": 0
+            },
+            {
+              "name": "AutoErrorHandlingEnabled",
+              "value": 1
+            },
+            {
+              "name": "AutoWarningHandlingEnabled",
+              "value": 2
+            },
+            {
+              "name": "AutoHandlingEnabled",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "flags": [
+        {
+          "name": "Flags",
+          "enum": "KJobUiDelegate::Flag"
+        }
+      ],
+      "methods": [
+        {
+          "name": "metaObject",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "const QMetaObject *",
+            "canonical": "const QMetaObject *"
+          },
+          "const": true,
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "tr",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "s",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "c",
+              "type": {
+                "spelling": "const char *",
+                "canonical": "const char *"
+              },
+              "default": false
+            },
+            {
+              "name": "n",
+              "type": {
+                "spelling": "int",
+                "canonical": "int"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "QString",
+            "canonical": "QString"
+          },
+          "static": true,
+          "variadic": false
+        },
+        {
+          "name": "KJobUiDelegate",
+          "kind": "ctor",
+          "access": "public",
+          "params": [
+            {
+              "name": "flags",
+              "type": {
+                "spelling": "Flags",
+                "canonical": "QFlags\u003cKJobUiDelegate::Flag\u003e"
+              },
+              "default": true
+            }
+          ],
+          "variadic": false
+        },
+        {
+          "name": "setJob",
+          "kind": "method",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "job",
+          "kind": "method",
+          "access": "protected",
+          "params": [],
+          "return": {
+            "spelling": "KJob *",
+            "canonical": "KJob *"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "showErrorMessage",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        },
+        {
+          "name": "setAutoErrorHandlingEnabled",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "enable",
+              "type": {
+                "spelling": "bool",
+                "canonical": "bool"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "isAutoErrorHandlingEnabled",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "setAutoWarningHandlingEnabled",
+          "kind": "method",
+          "access": "public",
+          "params": [
+            {
+              "name": "enable",
+              "type": {
+                "spelling": "bool",
+                "canonical": "bool"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "variadic": false
+        },
+        {
+          "name": "isAutoWarningHandlingEnabled",
+          "kind": "method",
+          "access": "public",
+          "params": [],
+          "return": {
+            "spelling": "bool",
+            "canonical": "bool"
+          },
+          "const": true,
+          "variadic": false
+        },
+        {
+          "name": "slotWarning",
+          "kind": "slot",
+          "access": "protected",
+          "params": [
+            {
+              "name": "job",
+              "type": {
+                "spelling": "KJob *",
+                "canonical": "KJob *"
+              },
+              "default": false
+            },
+            {
+              "name": "message",
+              "type": {
+                "spelling": "const QString \u0026",
+                "canonical": "const QString \u0026"
+              },
+              "default": false
+            }
+          ],
+          "return": {
+            "spelling": "void",
+            "canonical": "void"
+          },
+          "virtual": true,
+          "variadic": false
+        }
+      ],
+      "dropped": []
+    }
+  ],
+  "enums": [],
+  "flags": [],
+  "functions": []
+}

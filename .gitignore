@@ -1,0 +1,5 @@
+/kiogen
+/irgen
+/gokio-bin
+*.test
+*.broken

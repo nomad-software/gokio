@@ -1,0 +1,66 @@
+KIO:
+  drop:
+    return: parented
+    reviewed: true
+  paste:
+    return: parented
+    reviewed: true
+  pasteActionText:
+    args: { enable: out }
+    reviewed: true
+
+FileUndoManager:
+  self:
+    return: borrowed
+    reviewed: true
+  setUiInterface:
+    args: { ui: transfer-to-cpp }
+    reviewed: true
+    test: |
+      m := kiowidgets.FileUndoManagerSelf()
+      ui := kiowidgets.NewFileUndoManagerUiInterface()
+      m.SetUiInterface(ui)
+      if got := ui.Ownership(); got != kcoreaddons.Parented {
+          t.Errorf("ui: %v, want Parented", got)
+      }
+      // Replacing the UI interface deletes the previous one.
+      m.SetUiInterface(kiowidgets.NewFileUndoManagerUiInterface())
+      if ui.Alive() {
+          t.Error("old UiInterface still alive after replacement")
+      }
+  uiInterface:
+    return: borrowed
+    reviewed: true
+  recordJob:
+    args: { job: borrowed }
+    reviewed: true
+  recordCopyJob:
+    args: { copyJob: borrowed }
+    reviewed: true
+
+FileUndoManagerUiInterface:
+  jobError:
+    args: { job: borrowed }
+    reviewed: true
+
+KDirModel:
+  setDirLister:
+    args: { dirLister: transfer-to-cpp }
+    reviewed: true
+  dirLister:
+    return: borrowed
+    reviewed: true
+
+KUrlRequester:
+  completionObject:
+    return: borrowed
+    reviewed: true
+
+KUrlRequesterDialog:
+  urlRequester:
+    return: borrowed
+    reviewed: true
+
+KPropertiesDialog:
+  saveAs:
+    skip: "signal takes mutable QUrl& out-parameter"

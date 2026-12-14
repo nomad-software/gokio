@@ -1,0 +1,93 @@
+module: KIOCore
+package: kiocore
+classes:
+  KACL:
+    kind: value
+  KCoreDirLister: {}
+  KFileFilter:
+    kind: value
+  KFileItem:
+    kind: value
+  KFileItem::MostLocalUrlResult:
+    kind: value
+  KFileItemListProperties:
+    kind: value
+  KIO::AskUserActionInterface:
+    subclass: false
+  KIO::AuthInfo:
+    kind: value
+  KIO::BatchRenameJob:
+    no-construct: true
+  KIO::ChmodJob:
+    no-construct: true
+  KIO::CopyJob:
+    no-construct: true
+  KIO::DavJob:
+    no-construct: true
+  KIO::DeleteJob:
+    no-construct: true
+  KIO::DesktopExecParser:
+    kind: value
+  KIO::DirectorySizeJob:
+    no-construct: true
+  KIO::EmptyTrashJob:
+    no-construct: true
+  KIO::FileCopyJob:
+    no-construct: true
+  KIO::FileJob:
+    no-construct: true
+  KIO::FileSystemFreeSpaceJob:
+    no-construct: true
+  KIO::FuseMountJob: {}
+  KIO::Job:
+    no-construct: true
+  KIO::JobUiDelegateExtension:
+    no-construct: true
+  KIO::JobUiDelegateFactory:
+    no-construct: true
+  KIO::ListJob:
+    no-construct: true
+  KIO::MimeTypeFinderJob: {}
+  KIO::MimetypeJob:
+    no-construct: true
+  KIO::MkdirJob:
+    no-construct: true
+  KIO::MkpathJob:
+    no-construct: true
+  KIO::NameFinderJob: {}
+  KIO::OpenWith:
+    enums-only: true
+  KIO::OpenWith::AcceptResult:
+    kind: value
+  KIO::RestoreJob:
+    no-construct: true
+  KIO::SimpleJob:
+    no-construct: true
+  KIO::SpecialJob:
+    no-construct: true
+  KIO::StatJob:
+    no-construct: true
+  KIO::StoredTransferJob:
+    no-construct: true
+  KIO::TransferJob:
+    no-construct: true
+  KIO::UDSEntry:
+    kind: value
+  KIO::UntrustedProgramHandlerInterface:
+    no-construct: true
+  KPasswdServerClient: {}
+  KProtocolInfo:
+    no-construct: true
+  KProtocolInfo::ExtraField:
+    kind: value
+  KProtocolManager:
+    no-construct: true
+  KRecentDocument:
+    no-construct: true
+  KRemoteEncoding: {}
+  KSambaShare:
+    no-construct: true
+  KSambaShareData:
+    kind: value
+  KSslErrorUiData:
+    kind: value

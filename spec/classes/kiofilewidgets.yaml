@@ -1,0 +1,19 @@
+module: KIOFileWidgets
+package: kiofilewidgets
+classes:
+  KDirOperator: {}
+  KDirSortFilterProxyModel: {}
+  KFileCopyToMenu: {}
+  KFileCustomDialog: {}
+  KFileFilterCombo: {}
+  KFilePlaceEditDialog: {}
+  KFilePlacesModel: {}
+  KFilePlacesView: {}
+  KFilePreviewGenerator: {}
+  KFileWidget: {}
+  KImageFilePreview: {}
+  KNameAndUrlInputDialog: {}
+  KNewFileMenu: {}
+  KPreviewWidgetBase:
+    subclass: false
+  KUrlNavigator: {}
