@@ -10,6 +10,7 @@ import (
 
 	rt "github.com/nomad-software/gokio/internal/rt"
 	"github.com/nomad-software/gokio/kcoreaddons"
+	"github.com/nomad-software/gokio/kiocore"
 )
 
 // KFileItemDelegate wraps KFileItemDelegate.
@@ -115,6 +116,28 @@ func NewKFileItemDelegate(parent unsafe.Pointer) *KFileItemDelegate {
 	}
 	h := rt.WrapNewShim[KFileItemDelegate](p, "KFileItemDelegate", wrapMode, kFileItemDelegateVTable, kFileItemDelegateShimInit)
 	return rt.View[KFileItemDelegate](h, p)
+}
+
+// SetEditorData wraps KFileItemDelegate::setEditorData.
+//
+//	C++: void KFileItemDelegate::setEditorData(QWidget * editor, const QModelIndex & index) const
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkfileitemdelegate.html#setEditorData
+func (this *KFileItemDelegate) SetEditorData(editor unsafe.Pointer, index unsafe.Pointer) {
+	self := rt.Use(unsafe.Pointer(this), "KFileItemDelegate.SetEditorData")
+	C.gokio_KFileItemDelegate_setEditorData(self, editor, index)
+	runtime.KeepAlive(this)
+}
+
+// SetModelData wraps KFileItemDelegate::setModelData.
+//
+//	C++: void KFileItemDelegate::setModelData(QWidget * editor, QAbstractItemModel * model, const QModelIndex & index) const
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkfileitemdelegate.html#setModelData
+func (this *KFileItemDelegate) SetModelData(editor unsafe.Pointer, model unsafe.Pointer, index unsafe.Pointer) {
+	self := rt.Use(unsafe.Pointer(this), "KFileItemDelegate.SetModelData")
+	C.gokio_KFileItemDelegate_setModelData(self, editor, model, index)
+	runtime.KeepAlive(this)
 }
 
 // SetShowInformation wraps KFileItemDelegate::setShowInformation.
@@ -257,6 +280,20 @@ func (this *KFileItemDelegate) EventFilter(object unsafe.Pointer, event unsafe.P
 	r := C.gokio_KFileItemDelegate_eventFilter(self, object, event)
 	runtime.KeepAlive(this)
 	return bool(r)
+}
+
+// FileItem wraps KFileItemDelegate::fileItem.
+//
+//	C++: KFileItem KFileItemDelegate::fileItem(const QModelIndex & index) const
+//
+// Ownership: the result is an Owned copy.
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkfileitemdelegate.html#fileItem
+func (this *KFileItemDelegate) FileItem(index unsafe.Pointer) *kiocore.KFileItem {
+	self := rt.Use(unsafe.Pointer(this), "KFileItemDelegate.FileItem")
+	r := C.gokio_KFileItemDelegate_fileItem(self, index)
+	runtime.KeepAlive(this)
+	return rt.View[kiocore.KFileItem](rt.WrapClass(r, "KFileItem", rt.TakeOwned), r)
 }
 
 var kFileItemDelegateVTable = []rt.Virtual{

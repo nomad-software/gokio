@@ -392,6 +392,9 @@ func (g *Gen) kiocCppArg(c *conv, n string) string {
 	case kCStr:
 		return n
 	case kRaw:
+		if c.ref {
+			return fmt.Sprintf("(%s ? *static_cast<const %s *>(%s) : %s())", n, c.base, n, c.base)
+		}
 		return fmt.Sprintf("(%s)(%s)", c.cpp, n)
 	case kDur:
 		return fmt.Sprintf("std::chrono::duration_cast<%s>(std::chrono::nanoseconds(%s))", c.base, n)

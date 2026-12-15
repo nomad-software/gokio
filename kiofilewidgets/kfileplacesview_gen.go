@@ -275,6 +275,17 @@ func (this *KFilePlacesView) EmitNewWindowRequested(url string) {
 	runtime.KeepAlive(this)
 }
 
+// EmitContextMenuAboutToShow wraps emitting the contextMenuAboutToShow signal.
+//
+//	C++: void KFilePlacesView::contextMenuAboutToShow(const QModelIndex & index, QMenu * menu)
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkfileplacesview.html#contextMenuAboutToShow
+func (this *KFilePlacesView) EmitContextMenuAboutToShow(index unsafe.Pointer, menu unsafe.Pointer) {
+	self := rt.Use(unsafe.Pointer(this), "KFilePlacesView.EmitContextMenuAboutToShow")
+	C.gokio_KFilePlacesView_contextMenuAboutToShow(self, index, menu)
+	runtime.KeepAlive(this)
+}
+
 // EmitAllPlacesShownChanged wraps emitting the allPlacesShownChanged signal.
 //
 //	C++: void KFilePlacesView::allPlacesShownChanged(bool allPlacesShown)

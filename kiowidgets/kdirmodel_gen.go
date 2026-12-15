@@ -10,6 +10,7 @@ import (
 
 	rt "github.com/nomad-software/gokio/internal/rt"
 	"github.com/nomad-software/gokio/kcoreaddons"
+	"github.com/nomad-software/gokio/kiocore"
 )
 
 // KDirModel wraps KDirModel.
@@ -164,6 +165,20 @@ func (this *KDirModel) DirLister() *KDirLister {
 	return rt.View[KDirLister](rt.WrapClass(r, "KDirLister", rt.KeepOrBorrow), r)
 }
 
+// ItemForIndex wraps KDirModel::itemForIndex.
+//
+//	C++: KFileItem KDirModel::itemForIndex(const QModelIndex & index) const
+//
+// Ownership: the result is an Owned copy.
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#itemForIndex
+func (this *KDirModel) ItemForIndex(index unsafe.Pointer) *kiocore.KFileItem {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.ItemForIndex")
+	r := C.gokio_KDirModel_itemForIndex(self, index)
+	runtime.KeepAlive(this)
+	return rt.View[kiocore.KFileItem](rt.WrapClass(r, "KFileItem", rt.TakeOwned), r)
+}
+
 // ExpandToUrl wraps KDirModel::expandToUrl.
 //
 //	C++: void KDirModel::expandToUrl(const QUrl & url)
@@ -172,6 +187,17 @@ func (this *KDirModel) DirLister() *KDirLister {
 func (this *KDirModel) ExpandToUrl(url string) {
 	self := rt.Use(unsafe.Pointer(this), "KDirModel.ExpandToUrl")
 	C.gokio_KDirModel_expandToUrl(self, (*C.char)(unsafe.Pointer(unsafe.StringData(url))), C.ptrdiff_t(len(url)))
+	runtime.KeepAlive(this)
+}
+
+// ItemChanged wraps KDirModel::itemChanged.
+//
+//	C++: void KDirModel::itemChanged(const QModelIndex & index)
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#itemChanged
+func (this *KDirModel) ItemChanged(index unsafe.Pointer) {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.ItemChanged")
+	C.gokio_KDirModel_itemChanged(self, index)
 	runtime.KeepAlive(this)
 }
 
@@ -197,9 +223,23 @@ func (this *KDirModel) SetDropsAllowed(dropsAllowed KDirModelDropsAllowed) {
 	runtime.KeepAlive(this)
 }
 
+// CanFetchMore wraps KDirModel::canFetchMore.
+//
+//	C++: bool KDirModel::canFetchMore(const QModelIndex & parent) const
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#canFetchMore
+func (this *KDirModel) CanFetchMore(parent unsafe.Pointer) bool {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.CanFetchMore")
+	r := C.gokio_KDirModel_canFetchMore(self, parent)
+	runtime.KeepAlive(this)
+	return bool(r)
+}
+
 // ColumnCount wraps KDirModel::columnCount.
 //
 //	C++: int KDirModel::columnCount(const QModelIndex & parent = …) const
+//
+// Arguments with C++ defaults are left at them; ColumnCountFull takes every argument.
 //
 // Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#columnCount
 func (this *KDirModel) ColumnCount() int {
@@ -209,9 +249,46 @@ func (this *KDirModel) ColumnCount() int {
 	return int(r)
 }
 
+// DropMimeData wraps KDirModel::dropMimeData.
+//
+//	C++: bool KDirModel::dropMimeData(const QMimeData * data, Qt::DropAction action, int row, int column, const QModelIndex & parent)
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#dropMimeData
+func (this *KDirModel) DropMimeData(data unsafe.Pointer, action int64, row int, column int, parent unsafe.Pointer) bool {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.DropMimeData")
+	r := C.gokio_KDirModel_dropMimeData(self, data, C.int64_t(action), C.int(row), C.int(column), parent)
+	runtime.KeepAlive(this)
+	return bool(r)
+}
+
+// FetchMore wraps KDirModel::fetchMore.
+//
+//	C++: void KDirModel::fetchMore(const QModelIndex & parent)
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#fetchMore
+func (this *KDirModel) FetchMore(parent unsafe.Pointer) {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.FetchMore")
+	C.gokio_KDirModel_fetchMore(self, parent)
+	runtime.KeepAlive(this)
+}
+
+// Flags wraps KDirModel::flags.
+//
+//	C++: Qt::ItemFlags KDirModel::flags(const QModelIndex & index) const
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#flags
+func (this *KDirModel) Flags(index unsafe.Pointer) int64 {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.Flags")
+	r := C.gokio_KDirModel_flags(self, index)
+	runtime.KeepAlive(this)
+	return int64(r)
+}
+
 // HasChildren wraps KDirModel::hasChildren.
 //
 //	C++: bool KDirModel::hasChildren(const QModelIndex & parent = …) const
+//
+// Arguments with C++ defaults are left at them; HasChildrenFull takes every argument.
 //
 // Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#hasChildren
 func (this *KDirModel) HasChildren() bool {
@@ -236,6 +313,8 @@ func (this *KDirModel) MimeTypes() []string {
 // RowCount wraps KDirModel::rowCount.
 //
 //	C++: int KDirModel::rowCount(const QModelIndex & parent = …) const
+//
+// Arguments with C++ defaults are left at them; RowCountFull takes every argument.
 //
 // Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#rowCount
 func (this *KDirModel) RowCount() int {
@@ -268,6 +347,17 @@ func (this *KDirModel) RoleNames() map[int][]byte {
 	r := C.gokio_KDirModel_roleNames(self)
 	runtime.KeepAlive(this)
 	return gokioMap(r, func(k C.int) int { return int(k) }, func(v C.gokio_str) []byte { return gokioBytes(v) })
+}
+
+// RequestSequenceIcon wraps KDirModel::requestSequenceIcon.
+//
+//	C++: void KDirModel::requestSequenceIcon(const QModelIndex & index, int sequenceIndex)
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#requestSequenceIcon
+func (this *KDirModel) RequestSequenceIcon(index unsafe.Pointer, sequenceIndex int) {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.RequestSequenceIcon")
+	C.gokio_KDirModel_requestSequenceIcon(self, index, C.int(sequenceIndex))
+	runtime.KeepAlive(this)
 }
 
 // SetJobTransfersVisible wraps KDirModel::setJobTransfersVisible.
@@ -305,6 +395,28 @@ func (this *KDirModel) SupportedDropActions() int64 {
 	return int64(r)
 }
 
+// EmitExpand wraps emitting the expand signal.
+//
+//	C++: void KDirModel::expand(const QModelIndex & index)
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#expand
+func (this *KDirModel) EmitExpand(index unsafe.Pointer) {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.EmitExpand")
+	C.gokio_KDirModel_expand(self, index)
+	runtime.KeepAlive(this)
+}
+
+// EmitNeedSequenceIcon wraps emitting the needSequenceIcon signal.
+//
+//	C++: void KDirModel::needSequenceIcon(const QModelIndex & index, int sequenceIndex)
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#needSequenceIcon
+func (this *KDirModel) EmitNeedSequenceIcon(index unsafe.Pointer, sequenceIndex int) {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.EmitNeedSequenceIcon")
+	C.gokio_KDirModel_needSequenceIcon(self, index, C.int(sequenceIndex))
+	runtime.KeepAlive(this)
+}
+
 // OpenUrlFull wraps KDirModel::openUrl.
 //
 //	C++: void KDirModel::openUrl(const QUrl & url, OpenUrlFlags flags = …)
@@ -316,6 +428,48 @@ func (this *KDirModel) OpenUrlFull(url string, flags KDirModelOpenUrlFlags) {
 	self := rt.Use(unsafe.Pointer(this), "KDirModel.OpenUrlFull")
 	C.gokio_KDirModel_openUrl_1(self, (*C.char)(unsafe.Pointer(unsafe.StringData(url))), C.ptrdiff_t(len(url)), C.int64_t(flags))
 	runtime.KeepAlive(this)
+}
+
+// ColumnCountFull wraps KDirModel::columnCount.
+//
+//	C++: int KDirModel::columnCount(const QModelIndex & parent = …) const
+//
+// ColumnCountFull is ColumnCount with every argument, including those ColumnCount leaves at their C++ defaults.
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#columnCount
+func (this *KDirModel) ColumnCountFull(parent unsafe.Pointer) int {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.ColumnCountFull")
+	r := C.gokio_KDirModel_columnCount_1(self, parent)
+	runtime.KeepAlive(this)
+	return int(r)
+}
+
+// HasChildrenFull wraps KDirModel::hasChildren.
+//
+//	C++: bool KDirModel::hasChildren(const QModelIndex & parent = …) const
+//
+// HasChildrenFull is HasChildren with every argument, including those HasChildren leaves at their C++ defaults.
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#hasChildren
+func (this *KDirModel) HasChildrenFull(parent unsafe.Pointer) bool {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.HasChildrenFull")
+	r := C.gokio_KDirModel_hasChildren_1(self, parent)
+	runtime.KeepAlive(this)
+	return bool(r)
+}
+
+// RowCountFull wraps KDirModel::rowCount.
+//
+//	C++: int KDirModel::rowCount(const QModelIndex & parent = …) const
+//
+// RowCountFull is RowCount with every argument, including those RowCount leaves at their C++ defaults.
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirmodel.html#rowCount
+func (this *KDirModel) RowCountFull(parent unsafe.Pointer) int {
+	self := rt.Use(unsafe.Pointer(this), "KDirModel.RowCountFull")
+	r := C.gokio_KDirModel_rowCount_1(self, parent)
+	runtime.KeepAlive(this)
+	return int(r)
 }
 
 // SortFull wraps KDirModel::sort.

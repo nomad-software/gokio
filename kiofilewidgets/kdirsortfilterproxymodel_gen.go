@@ -125,10 +125,24 @@ func NewKDirSortFilterProxyModel(parent unsafe.Pointer) *KDirSortFilterProxyMode
 //
 //	C++: bool KDirSortFilterProxyModel::hasChildren(const QModelIndex & parent = …) const
 //
+// Arguments with C++ defaults are left at them; HasChildrenFull takes every argument.
+//
 // Qt docs: https://api.kde.org/frameworks/kio/html/classkdirsortfilterproxymodel.html#hasChildren
 func (this *KDirSortFilterProxyModel) HasChildren() bool {
 	self := rt.Use(unsafe.Pointer(this), "KDirSortFilterProxyModel.HasChildren")
 	r := C.gokio_KDirSortFilterProxyModel_hasChildren(self)
+	runtime.KeepAlive(this)
+	return bool(r)
+}
+
+// CanFetchMore wraps KDirSortFilterProxyModel::canFetchMore.
+//
+//	C++: bool KDirSortFilterProxyModel::canFetchMore(const QModelIndex & parent) const
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirsortfilterproxymodel.html#canFetchMore
+func (this *KDirSortFilterProxyModel) CanFetchMore(parent unsafe.Pointer) bool {
+	self := rt.Use(unsafe.Pointer(this), "KDirSortFilterProxyModel.CanFetchMore")
+	r := C.gokio_KDirSortFilterProxyModel_canFetchMore(self, parent)
 	runtime.KeepAlive(this)
 	return bool(r)
 }
@@ -189,6 +203,20 @@ func (this *KDirSortFilterProxyModel) SupportedDragOptions() int64 {
 	r := C.gokio_KDirSortFilterProxyModel_supportedDragOptions(self)
 	runtime.KeepAlive(this)
 	return int64(r)
+}
+
+// HasChildrenFull wraps KDirSortFilterProxyModel::hasChildren.
+//
+//	C++: bool KDirSortFilterProxyModel::hasChildren(const QModelIndex & parent = …) const
+//
+// HasChildrenFull is HasChildren with every argument, including those HasChildren leaves at their C++ defaults.
+//
+// Qt docs: https://api.kde.org/frameworks/kio/html/classkdirsortfilterproxymodel.html#hasChildren
+func (this *KDirSortFilterProxyModel) HasChildrenFull(parent unsafe.Pointer) bool {
+	self := rt.Use(unsafe.Pointer(this), "KDirSortFilterProxyModel.HasChildrenFull")
+	r := C.gokio_KDirSortFilterProxyModel_hasChildren_1(self, parent)
+	runtime.KeepAlive(this)
+	return bool(r)
 }
 
 var kDirSortFilterProxyModelVTable = []rt.Virtual{}

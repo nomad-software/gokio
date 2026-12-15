@@ -16,10 +16,10 @@ wants an array or also reads the value.
 
 | | Count |
 | --- | --- |
-| Bound constructors, methods and functions | 1362 |
-| of which Full forms (every argument, defaults included) | 100 |
+| Bound constructors, methods and functions | 1408 |
+| of which Full forms (every argument, defaults included) | 107 |
 | Plain-object results that depend on their receiver | 2 |
-| Skipped on purpose (with reasons below) | 158 |
+| Skipped on purpose (with reasons below) | 119 |
 | Classes Go can subclass | 52 |
 | Classes Go cannot subclass (with reasons below) | 36 |
 | Virtuals Go cannot override (with reasons below) | 50 |
@@ -28,7 +28,7 @@ wants an array or also reads the value.
 | Numbered overload names | 0 |
 | Waiting for type support | 0 |
 | Full forms not built (open) | 0 |
-| Full forms not built on purpose | 7 |
+| Full forms not built on purpose | 1 |
 | Ownership rules without a generated test | 0 |
 | Results whose death gokio cannot see | 0 |
 
@@ -50,7 +50,7 @@ These bind once the generator learns the type. Counts by type:
 ## Skipped: missing type support, by class (0)
 
 
-## Skipped on purpose (158)
+## Skipped on purpose (119)
 
 
 ### ApplicationLauncherJob
@@ -101,26 +101,17 @@ These bind once the generator learns the type. Counts by type:
 
 ### KDirModel
 
-- `KFileItem KDirModel::itemForIndex(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `QModelIndex KDirModel::indexForItem(const KFileItem &) const`: return: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `QModelIndex KDirModel::indexForUrl(const QUrl & url) const`: return: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KDirModel::itemChanged(const QModelIndex & index)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `bool KDirModel::canFetchMore(const QModelIndex & parent) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `QVariant KDirModel::data(const QModelIndex & index, int role = …) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `bool KDirModel::dropMimeData(const QMimeData * data, Qt::DropAction action, int row, int column, const QModelIndex & parent)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KDirModel::fetchMore(const QModelIndex & parent)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `Qt::ItemFlags KDirModel::flags(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
+- `QVariant KDirModel::data(const QModelIndex & index, int role = …) const`: return: on purpose: Qt variant type; Qt bindings are handled outside gokio
 - `QVariant KDirModel::headerData(int section, Qt::Orientation orientation, int role = …) const`: return: on purpose: Qt variant type; Qt bindings are handled outside gokio
 - `QModelIndex KDirModel::index(int row, int column, const QModelIndex & parent = …) const`: return: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `QMimeData * KDirModel::mimeData(const QModelIndexList & indexes) const`: on purpose: list of unbound Qt/KF6 type
-- `QModelIndex KDirModel::parent(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `QModelIndex KDirModel::sibling(int row, int column, const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `bool KDirModel::setData(const QModelIndex & index, const QVariant & value, int role = …)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KDirModel::requestSequenceIcon(const QModelIndex & index, int sequenceIndex)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
+- `QModelIndex KDirModel::parent(const QModelIndex & index) const`: return: on purpose: Qt item-model index; Qt bindings are handled outside gokio
+- `QModelIndex KDirModel::sibling(int row, int column, const QModelIndex & index) const`: return: on purpose: Qt item-model index; Qt bindings are handled outside gokio
+- `bool KDirModel::setData(const QModelIndex & index, const QVariant & value, int role = …)`: on purpose: Qt variant type; Qt bindings are handled outside gokio
 - `void KDirModel::expand(const QModelIndex & index)`: signal: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KDirModel::expand(const QModelIndex & index)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `void KDirModel::needSequenceIcon(const QModelIndex & index, int sequenceIndex)`: signal: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KDirModel::needSequenceIcon(const QModelIndex & index, int sequenceIndex)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 
 ### KDirOperator
 
@@ -133,7 +124,6 @@ These bind once the generator learns the type. Counts by type:
 
 ### KDirSortFilterProxyModel
 
-- `bool KDirSortFilterProxyModel::canFetchMore(const QModelIndex & parent) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `int KDirSortFilterProxyModel::pointsForPermissions(const QFileInfo & info)`: on purpose: Qt file info; Qt bindings are handled outside gokio
 
 ### KFileItem
@@ -154,8 +144,6 @@ These bind once the generator learns the type. Counts by type:
 - `void KFileItemDelegate::paint(QPainter * painter, const QStyleOptionViewItem & option, const QModelIndex & index) const`: on purpose: Qt style option; Qt bindings are handled outside gokio
 - `QWidget * KFileItemDelegate::createEditor(QWidget * parent, const QStyleOptionViewItem & option, const QModelIndex & index) const`: on purpose: Qt style option; Qt bindings are handled outside gokio
 - `bool KFileItemDelegate::editorEvent(QEvent * event, QAbstractItemModel * model, const QStyleOptionViewItem & option, const QModelIndex & index)`: on purpose: Qt style option; Qt bindings are handled outside gokio
-- `void KFileItemDelegate::setEditorData(QWidget * editor, const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KFileItemDelegate::setModelData(QWidget * editor, QAbstractItemModel * model, const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `void KFileItemDelegate::updateEditorGeometry(QWidget * editor, const QStyleOptionViewItem & option, const QModelIndex & index) const`: on purpose: Qt style option; Qt bindings are handled outside gokio
 - `void KFileItemDelegate::setShadowColor(const QColor & color)`: on purpose: Qt color type; Qt bindings are handled outside gokio
 - `QColor KFileItemDelegate::shadowColor() const`: return: on purpose: Qt color type; Qt bindings are handled outside gokio
@@ -166,7 +154,6 @@ These bind once the generator learns the type. Counts by type:
 - `QRect KFileItemDelegate::iconRect(const QStyleOptionViewItem & option, const QModelIndex & index) const`: on purpose: Qt style option; Qt bindings are handled outside gokio
 - `QRect KFileItemDelegate::selectionEmblemRect() const`: return: on purpose: Qt geometry type; Qt bindings are handled outside gokio
 - `void KFileItemDelegate::setSelectionEmblemRect(QRect rect, int iconSize)`: on purpose: Qt geometry type; Qt bindings are handled outside gokio
-- `KFileItem KFileItemDelegate::fileItem(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `bool KFileItemDelegate::helpEvent(QHelpEvent * event, QAbstractItemView * view, const QStyleOptionViewItem & option, const QModelIndex & index)`: on purpose: Qt style option; Qt bindings are handled outside gokio
 - `QRegion KFileItemDelegate::shape(const QStyleOptionViewItem & option, const QModelIndex & index)`: on purpose: Qt style option; Qt bindings are handled outside gokio
 
@@ -177,51 +164,25 @@ These bind once the generator learns the type. Counts by type:
 
 ### KFilePlacesModel
 
-- `QUrl KFilePlacesModel::url(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `bool KFilePlacesModel::setupNeeded(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `bool KFilePlacesModel::isTeardownAllowed(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `bool KFilePlacesModel::isEjectAllowed(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `bool KFilePlacesModel::isTeardownOverlayRecommended(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `KFilePlacesModel::DeviceAccessibility KFilePlacesModel::deviceAccessibility(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `QIcon KFilePlacesModel::icon(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `QString KFilePlacesModel::text(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `bool KFilePlacesModel::isHidden(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `bool KFilePlacesModel::isGroupHidden(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `bool KFilePlacesModel::isDevice(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `Solid::Device KFilePlacesModel::deviceForIndex(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `KBookmark KFilePlacesModel::bookmarkForIndex(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
+- `QIcon KFilePlacesModel::icon(const QModelIndex & index) const`: return: on purpose: Qt icon type; use IconName() string getters instead
+- `Solid::Device KFilePlacesModel::deviceForIndex(const QModelIndex & index) const`: return: on purpose: KF6 Solid is outside KIO
+- `KBookmark KFilePlacesModel::bookmarkForIndex(const QModelIndex & index) const`: return: on purpose: KF6 KBookmarks is outside KIO
 - `KBookmark KFilePlacesModel::bookmarkForUrl(const QUrl & searchUrl) const`: return: on purpose: KF6 KBookmarks is outside KIO
-- `GroupType KFilePlacesModel::groupType(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `QModelIndexList KFilePlacesModel::groupIndexes(const GroupType type) const`: return: on purpose: list of unbound Qt/KF6 type
-- `QAction * KFilePlacesModel::teardownActionForIndex(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `QAction * KFilePlacesModel::openRecentOption(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `QAction * KFilePlacesModel::ejectActionForIndex(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `QAction * KFilePlacesModel::partitionActionForIndex(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KFilePlacesModel::requestTeardown(const QModelIndex & index)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KFilePlacesModel::requestEject(const QModelIndex & index)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KFilePlacesModel::requestSetup(const QModelIndex & index)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KFilePlacesModel::addPlace(const QString & text, const QUrl & url, const QString & iconName, const QString & appName, const QModelIndex & after)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KFilePlacesModel::editPlace(const QModelIndex & index, const QString & text, const QUrl & url, const QString & iconName = …, const QString & appName = …)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KFilePlacesModel::removePlace(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KFilePlacesModel::setPlaceHidden(const QModelIndex & index, bool hidden)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `QVariant KFilePlacesModel::data(const QModelIndex & index, int role) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
+- `QVariant KFilePlacesModel::data(const QModelIndex & index, int role) const`: return: on purpose: Qt variant type; Qt bindings are handled outside gokio
 - `QModelIndex KFilePlacesModel::index(int row, int column, const QModelIndex & parent = …) const`: return: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `QModelIndex KFilePlacesModel::parent(const QModelIndex & child) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
+- `QModelIndex KFilePlacesModel::parent(const QModelIndex & child) const`: return: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `QModelIndex KFilePlacesModel::closestItem(const QUrl & url) const`: return: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `Qt::ItemFlags KFilePlacesModel::flags(const QModelIndex & index) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `QMimeData * KFilePlacesModel::mimeData(const QModelIndexList & indexes) const`: on purpose: list of unbound Qt/KF6 type
-- `bool KFilePlacesModel::dropMimeData(const QMimeData * data, Qt::DropAction action, int row, int column, const QModelIndex & parent)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `void KFilePlacesModel::setupDone(const QModelIndex & index, bool success)`: signal: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KFilePlacesModel::setupDone(const QModelIndex & index, bool success)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 - `void KFilePlacesModel::teardownDone(const QModelIndex & index, Solid::ErrorType error, const QVariant & errorData)`: signal: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KFilePlacesModel::teardownDone(const QModelIndex & index, Solid::ErrorType error, const QVariant & errorData)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
+- `void KFilePlacesModel::teardownDone(const QModelIndex & index, Solid::ErrorType error, const QVariant & errorData)`: on purpose: Qt variant type; Qt bindings are handled outside gokio
 
 ### KFilePlacesView
 
 - `void KFilePlacesView::setTeardownFunction(TeardownFunction teardownFunc)`: skipped by overlay (callback takes QModelIndex; Qt bindings are handled outside gokio)
 - `QSize KFilePlacesView::sizeHint() const`: return: on purpose: Qt geometry type; Qt bindings are handled outside gokio
 - `void KFilePlacesView::contextMenuAboutToShow(const QModelIndex & index, QMenu * menu)`: signal: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `void KFilePlacesView::contextMenuAboutToShow(const QModelIndex & index, QMenu * menu)`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 
 ### KFilePreviewGenerator
 
@@ -439,27 +400,12 @@ are left out on purpose (`no-full` in the overlay, or a type-wide reason).
 ## Full forms not built: open (0)
 
 
-## Full forms not built on purpose (7)
+## Full forms not built on purpose (1)
 
 
 ### Job
 
 - `QStringList Job::detailedErrorStrings(const QUrl * reqUrl = …, int method = …) const`: on purpose: optional const QUrl* parameter; use DetailedErrorStrings()
-
-### KDirModel
-
-- `int KDirModel::columnCount(const QModelIndex & parent = …) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `bool KDirModel::hasChildren(const QModelIndex & parent = …) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `int KDirModel::rowCount(const QModelIndex & parent = …) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-
-### KDirSortFilterProxyModel
-
-- `bool KDirSortFilterProxyModel::hasChildren(const QModelIndex & parent = …) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-
-### KFilePlacesModel
-
-- `int KFilePlacesModel::rowCount(const QModelIndex & parent = …) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
-- `int KFilePlacesModel::columnCount(const QModelIndex & parent = …) const`: on purpose: Qt item-model index; Qt bindings are handled outside gokio
 
 ## Classes Go cannot subclass (36)
 

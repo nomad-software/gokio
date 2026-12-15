@@ -1433,6 +1433,10 @@ bool gokio_KDirSortFilterProxyModel_hasChildren(void *self) {
 	gokio_gui_only();
 	return static_cast<bool>(static_cast<KDirSortFilterProxyModel *>(self)->hasChildren());
 }
+bool gokio_KDirSortFilterProxyModel_canFetchMore(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KDirSortFilterProxyModel *>(self)->canFetchMore((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
 void gokio_KDirSortFilterProxyModel_setSortFoldersFirst(void *self, bool a0) {
 	gokio_gui_only();
 	static_cast<KDirSortFilterProxyModel *>(self)->setSortFoldersFirst(static_cast<bool>(a0));
@@ -1452,6 +1456,10 @@ bool gokio_KDirSortFilterProxyModel_sortHiddenFilesLast(void *self) {
 int64_t gokio_KDirSortFilterProxyModel_supportedDragOptions(void *self) {
 	gokio_gui_only();
 	return static_cast<int64_t>((static_cast<KDirSortFilterProxyModel *>(self)->supportedDragOptions()).toInt());
+}
+bool gokio_KDirSortFilterProxyModel_hasChildren_1(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KDirSortFilterProxyModel *>(self)->hasChildren((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
 }
 
 // ---- KFileCopyToMenu
@@ -1667,13 +1675,101 @@ void * gokio_KFilePlacesModel_cast(void *obj) {
 	gokio_gui_only();
 	return static_cast<void *>(gokio_qobject_cast<KFilePlacesModel>(static_cast<QObject *>(obj)));
 }
+gokio_str gokio_KFilePlacesModel_url(void *self, void * a0) {
+	gokio_gui_only();
+	return gokio_ret_url(static_cast<KFilePlacesModel *>(self)->url((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+bool gokio_KFilePlacesModel_setupNeeded(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KFilePlacesModel *>(self)->setupNeeded((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+bool gokio_KFilePlacesModel_isTeardownAllowed(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KFilePlacesModel *>(self)->isTeardownAllowed((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+bool gokio_KFilePlacesModel_isEjectAllowed(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KFilePlacesModel *>(self)->isEjectAllowed((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+bool gokio_KFilePlacesModel_isTeardownOverlayRecommended(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KFilePlacesModel *>(self)->isTeardownOverlayRecommended((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+int64_t gokio_KFilePlacesModel_deviceAccessibility(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<int64_t>(static_cast<KFilePlacesModel *>(self)->deviceAccessibility((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+gokio_str gokio_KFilePlacesModel_text(void *self, void * a0) {
+	gokio_gui_only();
+	return gokio_ret_str(static_cast<KFilePlacesModel *>(self)->text((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+bool gokio_KFilePlacesModel_isHidden(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KFilePlacesModel *>(self)->isHidden((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
 bool gokio_KFilePlacesModel_isGroupHidden(void *self, int64_t a0) {
 	gokio_gui_only();
 	return static_cast<bool>(static_cast<KFilePlacesModel *>(self)->isGroupHidden(static_cast<KFilePlacesModel::GroupType>(a0)));
 }
+bool gokio_KFilePlacesModel_isGroupHidden_1(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KFilePlacesModel *>(self)->isGroupHidden((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+bool gokio_KFilePlacesModel_isDevice(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KFilePlacesModel *>(self)->isDevice((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+int64_t gokio_KFilePlacesModel_groupType(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<int64_t>(static_cast<KFilePlacesModel *>(self)->groupType((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+void * gokio_KFilePlacesModel_teardownActionForIndex(void *self, void * a0) {
+	gokio_gui_only();
+	return (void *)(static_cast<KFilePlacesModel *>(self)->teardownActionForIndex((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+void * gokio_KFilePlacesModel_openRecentOption(void *self, void * a0) {
+	gokio_gui_only();
+	return (void *)(static_cast<KFilePlacesModel *>(self)->openRecentOption((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+void * gokio_KFilePlacesModel_ejectActionForIndex(void *self, void * a0) {
+	gokio_gui_only();
+	return (void *)(static_cast<KFilePlacesModel *>(self)->ejectActionForIndex((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+void * gokio_KFilePlacesModel_partitionActionForIndex(void *self, void * a0) {
+	gokio_gui_only();
+	return (void *)(static_cast<KFilePlacesModel *>(self)->partitionActionForIndex((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+void gokio_KFilePlacesModel_requestTeardown(void *self, void * a0) {
+	gokio_gui_only();
+	static_cast<KFilePlacesModel *>(self)->requestTeardown((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()));
+}
+void gokio_KFilePlacesModel_requestEject(void *self, void * a0) {
+	gokio_gui_only();
+	static_cast<KFilePlacesModel *>(self)->requestEject((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()));
+}
+void gokio_KFilePlacesModel_requestSetup(void *self, void * a0) {
+	gokio_gui_only();
+	static_cast<KFilePlacesModel *>(self)->requestSetup((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()));
+}
 void gokio_KFilePlacesModel_addPlace(void *self, const char *a0, ptrdiff_t a0_len, const char *a1, ptrdiff_t a1_len) {
 	gokio_gui_only();
 	static_cast<KFilePlacesModel *>(self)->addPlace(QString::fromUtf8(a0, a0_len), QUrl(QString::fromUtf8(a1, a1_len)));
+}
+void gokio_KFilePlacesModel_addPlace_1(void *self, const char *a0, ptrdiff_t a0_len, const char *a1, ptrdiff_t a1_len, const char *a2, ptrdiff_t a2_len, const char *a3, ptrdiff_t a3_len, void * a4) {
+	gokio_gui_only();
+	static_cast<KFilePlacesModel *>(self)->addPlace(QString::fromUtf8(a0, a0_len), QUrl(QString::fromUtf8(a1, a1_len)), QString::fromUtf8(a2, a2_len), QString::fromUtf8(a3, a3_len), (a4 ? *static_cast<const QModelIndex *>(a4) : QModelIndex()));
+}
+void gokio_KFilePlacesModel_editPlace(void *self, void * a0, const char *a1, ptrdiff_t a1_len, const char *a2, ptrdiff_t a2_len) {
+	gokio_gui_only();
+	static_cast<KFilePlacesModel *>(self)->editPlace((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()), QString::fromUtf8(a1, a1_len), QUrl(QString::fromUtf8(a2, a2_len)));
+}
+void gokio_KFilePlacesModel_removePlace(void *self, void * a0) {
+	gokio_gui_only();
+	static_cast<KFilePlacesModel *>(self)->removePlace((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()));
+}
+void gokio_KFilePlacesModel_setPlaceHidden(void *self, void * a0, bool a1) {
+	gokio_gui_only();
+	static_cast<KFilePlacesModel *>(self)->setPlaceHidden((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()), static_cast<bool>(a1));
 }
 void gokio_KFilePlacesModel_setGroupHidden(void *self, int64_t a0, bool a1) {
 	gokio_gui_only();
@@ -1707,9 +1803,17 @@ int64_t gokio_KFilePlacesModel_supportedDropActions(void *self) {
 	gokio_gui_only();
 	return static_cast<int64_t>((static_cast<KFilePlacesModel *>(self)->supportedDropActions()).toInt());
 }
+int64_t gokio_KFilePlacesModel_flags(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<int64_t>((static_cast<KFilePlacesModel *>(self)->flags((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()))).toInt());
+}
 gokio_list gokio_KFilePlacesModel_mimeTypes(void *self) {
 	gokio_gui_only();
 	return gokio_ret_strlist(static_cast<KFilePlacesModel *>(self)->mimeTypes());
+}
+bool gokio_KFilePlacesModel_dropMimeData(void *self, void * a0, int64_t a1, int a2, int a3, void * a4) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KFilePlacesModel *>(self)->dropMimeData((const QMimeData *)(a0), static_cast<Qt::DropAction>(a1), static_cast<int>(a2), static_cast<int>(a3), (a4 ? *static_cast<const QModelIndex *>(a4) : QModelIndex())));
 }
 void gokio_KFilePlacesModel_refresh(void *self) {
 	gokio_gui_only();
@@ -1727,6 +1831,10 @@ void gokio_KFilePlacesModel_errorMessage_1(void *self, const char *a0, ptrdiff_t
 	gokio_gui_only();
 	static_cast<KFilePlacesModel *>(self)->errorMessage(QString::fromUtf8(a0, a0_len));
 }
+void gokio_KFilePlacesModel_setupDone(void *self, void * a0, bool a1) {
+	gokio_gui_only();
+	static_cast<KFilePlacesModel *>(self)->setupDone((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()), static_cast<bool>(a1));
+}
 void gokio_KFilePlacesModel_groupHiddenChanged_1(void *self, int64_t a0, bool a1) {
 	gokio_gui_only();
 	static_cast<KFilePlacesModel *>(self)->groupHiddenChanged(static_cast<KFilePlacesModel::GroupType>(a0), static_cast<bool>(a1));
@@ -1739,9 +1847,21 @@ void gokio_KFilePlacesModel_supportedSchemesChanged_1(void *self) {
 	gokio_gui_only();
 	static_cast<KFilePlacesModel *>(self)->supportedSchemesChanged();
 }
-void gokio_KFilePlacesModel_addPlace_1(void *self, const char *a0, ptrdiff_t a0_len, const char *a1, ptrdiff_t a1_len, const char *a2, ptrdiff_t a2_len, const char *a3, ptrdiff_t a3_len) {
+void gokio_KFilePlacesModel_addPlace_2(void *self, const char *a0, ptrdiff_t a0_len, const char *a1, ptrdiff_t a1_len, const char *a2, ptrdiff_t a2_len, const char *a3, ptrdiff_t a3_len) {
 	gokio_gui_only();
 	static_cast<KFilePlacesModel *>(self)->addPlace(QString::fromUtf8(a0, a0_len), QUrl(QString::fromUtf8(a1, a1_len)), QString::fromUtf8(a2, a2_len), QString::fromUtf8(a3, a3_len));
+}
+void gokio_KFilePlacesModel_editPlace_1(void *self, void * a0, const char *a1, ptrdiff_t a1_len, const char *a2, ptrdiff_t a2_len, const char *a3, ptrdiff_t a3_len, const char *a4, ptrdiff_t a4_len) {
+	gokio_gui_only();
+	static_cast<KFilePlacesModel *>(self)->editPlace((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()), QString::fromUtf8(a1, a1_len), QUrl(QString::fromUtf8(a2, a2_len)), QString::fromUtf8(a3, a3_len), QString::fromUtf8(a4, a4_len));
+}
+int gokio_KFilePlacesModel_rowCount_1(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<int>(static_cast<KFilePlacesModel *>(self)->rowCount((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+int gokio_KFilePlacesModel_columnCount_1(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<int>(static_cast<KFilePlacesModel *>(self)->columnCount((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
 }
 gokio_str gokio_KFilePlacesModel_convertedUrl(const char *a0, ptrdiff_t a0_len) {
 	gokio_gui_only();
@@ -1896,6 +2016,10 @@ void gokio_KFilePlacesView_activeTabRequested_1(void *self, const char *a0, ptrd
 void gokio_KFilePlacesView_newWindowRequested_1(void *self, const char *a0, ptrdiff_t a0_len) {
 	gokio_gui_only();
 	static_cast<KFilePlacesView *>(self)->newWindowRequested(QUrl(QString::fromUtf8(a0, a0_len)));
+}
+void gokio_KFilePlacesView_contextMenuAboutToShow(void *self, void * a0, void * a1) {
+	gokio_gui_only();
+	static_cast<KFilePlacesView *>(self)->contextMenuAboutToShow((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()), (QMenu *)(a1));
 }
 void gokio_KFilePlacesView_allPlacesShownChanged_1(void *self, bool a0) {
 	gokio_gui_only();

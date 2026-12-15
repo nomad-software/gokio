@@ -156,6 +156,13 @@ var opaqueExtClasses = map[string]bool{
 	"KActionCollection":    true,
 }
 
+// opaqueExtValueRefs are external Qt value types whose const-reference input
+// arguments cross the gokio boundary as unsafe.Pointer / void * (passing
+// nullptr yields a default-constructed value).
+var opaqueExtValueRefs = map[string]bool{
+	"QModelIndex": true,
+}
+
 // extEnums are unbound Qt / KF6 enums that cross the boundary as int64.
 var extEnums = map[string]bool{
 	"Qt::DropAction":                 true,
@@ -299,6 +306,10 @@ func (g *Gen) special(t irType, ret bool) (*conv, error, bool) {
 	}
 	c := &conv{cpp: can, base: base, ptr: ptr, ref: ref, cnst: cnst}
 	if ptr && !ref && opaqueExtClasses[base] {
+		c.k = kRaw
+		return c, nil, true
+	}
+	if !ret && ref && cnst && !ptr && opaqueExtValueRefs[base] {
 		c.k = kRaw
 		return c, nil, true
 	}
@@ -1094,6 +1105,9 @@ func (g *Gen) cppArg(c *conv, n string) string {
 	case kCStr:
 		return n
 	case kRaw:
+		if c.ref {
+			return fmt.Sprintf("(%s ? *static_cast<const %s *>(%s) : %s())", n, c.base, n, c.base)
+		}
 		return fmt.Sprintf("(%s)(%s)", c.cpp, n)
 	case kDur:
 		return fmt.Sprintf("std::chrono::duration_cast<%s>(std::chrono::nanoseconds(%s))", c.base, n)

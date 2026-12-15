@@ -1091,9 +1091,17 @@ void * gokio_KDirModel_dirLister(void *self) {
 	gokio_gui_only();
 	return (void *)(static_cast<KDirModel *>(self)->dirLister());
 }
+void * gokio_KDirModel_itemForIndex(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<void *>(new KFileItem(static_cast<KDirModel *>(self)->itemForIndex((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()))));
+}
 void gokio_KDirModel_expandToUrl(void *self, const char *a0, ptrdiff_t a0_len) {
 	gokio_gui_only();
 	static_cast<KDirModel *>(self)->expandToUrl(QUrl(QString::fromUtf8(a0, a0_len)));
+}
+void gokio_KDirModel_itemChanged(void *self, void * a0) {
+	gokio_gui_only();
+	static_cast<KDirModel *>(self)->itemChanged((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()));
 }
 void gokio_KDirModel_clearAllPreviews(void *self) {
 	gokio_gui_only();
@@ -1103,9 +1111,25 @@ void gokio_KDirModel_setDropsAllowed(void *self, int64_t a0) {
 	gokio_gui_only();
 	static_cast<KDirModel *>(self)->setDropsAllowed(QFlags<KDirModel::DropsAllowedFlag>::fromInt(static_cast<QFlags<KDirModel::DropsAllowedFlag>::Int>(a0)));
 }
+bool gokio_KDirModel_canFetchMore(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KDirModel *>(self)->canFetchMore((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
 int gokio_KDirModel_columnCount(void *self) {
 	gokio_gui_only();
 	return static_cast<int>(static_cast<KDirModel *>(self)->columnCount());
+}
+bool gokio_KDirModel_dropMimeData(void *self, void * a0, int64_t a1, int a2, int a3, void * a4) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KDirModel *>(self)->dropMimeData((const QMimeData *)(a0), static_cast<Qt::DropAction>(a1), static_cast<int>(a2), static_cast<int>(a3), (a4 ? *static_cast<const QModelIndex *>(a4) : QModelIndex())));
+}
+void gokio_KDirModel_fetchMore(void *self, void * a0) {
+	gokio_gui_only();
+	static_cast<KDirModel *>(self)->fetchMore((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()));
+}
+int64_t gokio_KDirModel_flags(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<int64_t>((static_cast<KDirModel *>(self)->flags((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()))).toInt());
 }
 bool gokio_KDirModel_hasChildren(void *self) {
 	gokio_gui_only();
@@ -1127,6 +1151,10 @@ gokio_map gokio_KDirModel_roleNames(void *self) {
 	gokio_gui_only();
 	return gokio_ret_map<int, gokio_str>(static_cast<KDirModel *>(self)->roleNames(), [](const auto &v) { return static_cast<int>(v); }, [](const auto &v) { return gokio_ret_bytes(v); });
 }
+void gokio_KDirModel_requestSequenceIcon(void *self, void * a0, int a1) {
+	gokio_gui_only();
+	static_cast<KDirModel *>(self)->requestSequenceIcon((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()), static_cast<int>(a1));
+}
 void gokio_KDirModel_setJobTransfersVisible(void *self, bool a0) {
 	gokio_gui_only();
 	static_cast<KDirModel *>(self)->setJobTransfersVisible(static_cast<bool>(a0));
@@ -1139,9 +1167,29 @@ int64_t gokio_KDirModel_supportedDropActions(void *self) {
 	gokio_gui_only();
 	return static_cast<int64_t>((static_cast<KDirModel *>(self)->supportedDropActions()).toInt());
 }
+void gokio_KDirModel_expand(void *self, void * a0) {
+	gokio_gui_only();
+	static_cast<KDirModel *>(self)->expand((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()));
+}
+void gokio_KDirModel_needSequenceIcon(void *self, void * a0, int a1) {
+	gokio_gui_only();
+	static_cast<KDirModel *>(self)->needSequenceIcon((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()), static_cast<int>(a1));
+}
 void gokio_KDirModel_openUrl_1(void *self, const char *a0, ptrdiff_t a0_len, int64_t a1) {
 	gokio_gui_only();
 	static_cast<KDirModel *>(self)->openUrl(QUrl(QString::fromUtf8(a0, a0_len)), QFlags<KDirModel::OpenUrlFlag>::fromInt(static_cast<QFlags<KDirModel::OpenUrlFlag>::Int>(a1)));
+}
+int gokio_KDirModel_columnCount_1(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<int>(static_cast<KDirModel *>(self)->columnCount((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+bool gokio_KDirModel_hasChildren_1(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<bool>(static_cast<KDirModel *>(self)->hasChildren((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
+}
+int gokio_KDirModel_rowCount_1(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<int>(static_cast<KDirModel *>(self)->rowCount((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex())));
 }
 void gokio_KDirModel_sort_1(void *self, int a0, int64_t a1) {
 	gokio_gui_only();
@@ -1309,6 +1357,14 @@ void * gokio_KFileItemDelegate_cast(void *obj) {
 	gokio_gui_only();
 	return static_cast<void *>(gokio_qobject_cast<KFileItemDelegate>(static_cast<QObject *>(obj)));
 }
+void gokio_KFileItemDelegate_setEditorData(void *self, void * a0, void * a1) {
+	gokio_gui_only();
+	static_cast<KFileItemDelegate *>(self)->setEditorData((QWidget *)(a0), (a1 ? *static_cast<const QModelIndex *>(a1) : QModelIndex()));
+}
+void gokio_KFileItemDelegate_setModelData(void *self, void * a0, void * a1, void * a2) {
+	gokio_gui_only();
+	static_cast<KFileItemDelegate *>(self)->setModelData((QWidget *)(a0), (QAbstractItemModel *)(a1), (a2 ? *static_cast<const QModelIndex *>(a2) : QModelIndex()));
+}
 void gokio_KFileItemDelegate_setShowInformation(void *self, const void *a0, ptrdiff_t a0_n) {
 	gokio_gui_only();
 	static_cast<KFileItemDelegate *>(self)->setShowInformation([&] { QList<KFileItemDelegate::Information> l; auto d = static_cast<int64_t const *>(a0); l.reserve(a0_n); for (ptrdiff_t i = 0; i < a0_n; i++) l.append(static_cast<KFileItemDelegate::Information>(d[i])); return l; }());
@@ -1356,6 +1412,10 @@ bool gokio_KFileItemDelegate_jobTransfersVisible(void *self) {
 bool gokio_KFileItemDelegate_eventFilter(void *self, void * a0, void * a1) {
 	gokio_gui_only();
 	return static_cast<bool>(static_cast<KFileItemDelegate *>(self)->eventFilter((QObject *)(a0), (QEvent *)(a1)));
+}
+void * gokio_KFileItemDelegate_fileItem(void *self, void * a0) {
+	gokio_gui_only();
+	return static_cast<void *>(new KFileItem(static_cast<KFileItemDelegate *>(self)->fileItem((a0 ? *static_cast<const QModelIndex *>(a0) : QModelIndex()))));
 }
 
 // ---- DeleteOrTrashJob
